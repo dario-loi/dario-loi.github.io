@@ -1,0 +1,26 @@
+---
+// Segmentation F1 (%) on MVTec AD 2 under two thresholds for the two scorers (Table 1 of the
+// paper, "Segmentation F1 (%) across thresholds", row "MVTec AD 2", mean over 3 seeds).
+// Columns: mu+3sigma NN = 33.34, mu+3sigma Mahalanobis = 19.88,
+//          EVT t_c NN = 50.00, EVT t_c Mahalanobis = 49.39.
+import BarPlot from "@dario-loi/polytope/astro/BarPlot.astro";
+
+interface Props { class?: string; alt: string }
+const { class: className, alt } = Astro.props;
+
+const thresholds = ["\\mu+3\\sigma", "EVT t_c"];
+const nn = [33.34, 50.0];
+const mahalanobis = [19.88, 49.39];
+---
+<BarPlot
+  title="Segmentation F1 under two thresholds"
+  alt={alt}
+  categories={thresholds}
+  series={[{ label: "Nearest neighbor", values: nn }, { label: "Mahalanobis", values: mahalanobis }]}
+  domain={[0, 60]}
+  ticks={[0, 20, 40, 60]}
+  valueLabel="Segmentation F1 (%)"
+  valueFormat={(v) => v.toFixed(2)}
+  source="Table 1 of the paper, MVTec AD 2, mean of 3 seeds."
+  class={className}
+/>

@@ -34,6 +34,7 @@ figure: ./implicit-inversion-figure1.webp
 figureAlt: "Twelve images generated from text prompts, each above its prompt: six scenes such as Prague castle and Grand Canyon at sunset, and six MS-COCO captions such as a pastry store with cupcakes on display."
 figureCaption: '<b>Decoder-free text-to-image synthesis.</b> $\text{CLIP}^{-1}$ inverts CLIP''s image encoder using implicit neural representations, enabling text-to-image synthesis <em>without any fine-tuning or dedicated generative decoder</em>. All samples are generated with CLIP ViT-B/32, with <em>top</em> rows showing generic scene prompts and <em>bottom</em> rows illustrating complex captions from MS-COCO.'
 widget: clip-frequency
+widgetLive: true
 bibtex: |
   @inproceedings{
   dorazio2026implicit,
@@ -46,12 +47,11 @@ bibtex: |
 ---
 
 import Tex from "@dario-loi/polytope/astro/Tex.astro";
-import LabPlot from "../../components/LabPlot.astro";
-import plot from "./implicit-inversion-clip-plot.svg?raw";
+import ClipAblation from "../../components/charts/ClipAblation.astro";
 
 When a text-to-image system turns a prompt into a picture, two networks share the work. A decoder, usually a diffusion model, generates the pixels. A separate model encodes what the prompt means in visual terms. In many pipelines the second model is CLIP (Radford et al., 2021), which was trained to tell whether an image and a caption belong together. We asked what happens if CLIP is made to generate the image itself, by running it backward until an image matches the prompt.
 
-A frozen CLIP, with no decoder and no further training, can produce recognizable images from text this way. In our view, these images measure how much visual structure a discriminative model already holds. They also probe how it behaves on inputs it was never meant to see.
+A frozen CLIP, with no decoder and no further training, can produce recognizable images from text this way. In our view, these images are a measure of how much visual structure a discriminative model already encodes. They are also a probe of its response to inputs outside its training data.
 
 ## Image generation without a decoder
 
@@ -59,31 +59,29 @@ CLIP inversion is a case of model inversion, i.e., treating a trained network as
 
 Because the model stays frozen, every image is a readout of one specific checkpoint. That keeps the system small. With 40 optimization steps, an image takes 7.8 seconds and 3.2 GB of peak memory on an 8 GB RTX 4060, a card on which the latent diffusion baseline in that comparison (LDM-KL-8) ran out of memory. That makes training-free text-to-image synthesis look practical on commodity hardware, although we measured only the models in that comparison.
 
-## Why implicit neural representations help
+## Implicit neural representations as the search space
 
-An implicit neural representation (INR) stores an image as a function of coordinates, so the optimizer works on network weights instead of a grid of pixel values. This changes the problem in two ways. First, optimizing weights avoids the structural artifacts that pixel-space inversion produces. Second, a frequency-stratified network such as FINER exposes layers that correspond to coarse and fine detail, thus the optimizer can settle layout before texture. The paper describes the resulting generation order as akin to diffusion models, although nothing here is a diffusion process.
+An implicit neural representation (INR) stores an image as a function of coordinates, so the optimizer works on network weights instead of a grid of pixel values. This changes the problem in two ways. First, optimizing weights avoids the structural artifacts that pixel-space inversion produces. Second, a frequency-stratified network such as FINER exposes layers that correspond to coarse and fine detail, thus the optimizer can fix layout before texture. The paper describes the resulting generation order as akin to that of diffusion models.
 
 The remaining pieces address stability. Seeding the search from a blurred, weight-perturbed INR gives the first updates a solid place to start, which connects the work to adversarial robustness, where Mirza et al. (2024) suggest that robust models have stronger generative priors. The Procrustes step handles the modality gap, i.e., the offset between where CLIP places captions and where it places images (Liang et al., 2022). Aligning that offset locally per prompt is a lightweight step that leaves the model untouched.
 
 ## Benchmark results
 
-On 10,000 MS-COCO captions, our FID of 72.5 against 161.8 for Direct Ascent Synthesis puts decoder-free inversion in a different quality range from pixel-space methods, and the same holds for Inception Score (9.5 against 5.7). Diffusion models remain well ahead, with FIDs of 12.2 and 23.3, and they get there by training up to 6,000 million parameters. The comparison that matters for us is therefore among methods that keep CLIP frozen.
+On 10,000 MS-COCO captions, our FID of 72.5 against 161.8 for Direct Ascent Synthesis puts decoder-free inversion in a different quality range from pixel-space methods, and the same holds for Inception Score (9.5 against 5.7). Diffusion models remain well ahead, with FIDs of 12.2 and 23.3. They train up to 6,000 million parameters to reach them. For us the comparison is therefore among methods that keep CLIP frozen.
 
 The CLIPSIM column shows a different pattern. CLIPInvert has the highest CLIPSIM (61.4) but an FID of 140.1, so it matches the embedding the optimizer was fitting without producing convincing images. The same pattern appears in our ablations, where dropping the Procrustes step or the blending loss raises CLIPSIM and produces cluttered scenes. Of the components we ablated, the frequency schedule costs the most when removed.
 
-<LabPlot svg={plot} alt="Bar chart of FID, lower is better, on 1,000 MS-COCO captions: full model 107.1; without frequency optimization 185.1; without AWP 121.0; without frequency optimization and Procrustes 111.3; without frequency optimization and blending loss 119.7.">
-  <Fragment slot="caption">FID for the full model and for each ablated variant on 1,000 MS-COCO captions.</Fragment>
-</LabPlot>
+<ClipAblation alt="Bar chart of FID, lower is better, on 1,000 MS-COCO captions: full model 107.1; without frequency optimization 185.1; without AWP 121.0; without frequency optimization and Procrustes 111.3; without frequency optimization and blending loss 119.7." />
 
 ## Interpreting vision-language models by drawing them
 
 A decoder-free generator doubles as an interpretability tool. If CLIP is the only model in the loop, the picture that comes out reflects what CLIP's embedding encodes about the prompt. We used this on negations such as "this is not a photo of a dog" and on out-of-distribution prompts such as "an abstract and unrecognizable object", to see which visual cues are discriminative for CLIP and which become unstable outside its training distribution.
 
-Stress-testing multimodal systems is a natural use. CLIP sits upstream of many pipelines, and its errors and biases travel with it. Rendering an embedding makes a failure visible before it is buried inside a larger system. The same property comes with a caution. Our generator inherits CLIP's societal biases and potential for misuse. In preliminary experiments with Safe-CLIP (Poppi et al., 2024), harmful content was blocked.
+Stress-testing multimodal systems is a natural use. Many pipelines are built on CLIP, so its errors and biases appear in them too. Rendering an embedding makes a failure visible before it is buried inside a larger system. The same property comes with a caution. Our generator inherits CLIP's societal biases and potential for misuse. In preliminary experiments with Safe-CLIP (Poppi et al., 2024), harmful content was blocked.
 
 ## Editing, reconstruction and style transfer
 
-The same pipeline runs without task-specific training on three further jobs. Reconstruction recovers an image from its CLIP embedding and gives a controlled test, because the ground truth is known. Prompt-driven editing starts from an INR fitted to a photo, so "snow" or "storm" adds weather while the geometry of a road or a city stays put, without any mask. For style transfer, the reference painting is passed only through the frozen CLIP encoder, and a content loss keeps the result tied to the photo. We read this as evidence that CLIP's embedding separates style from content. Readers searching for neural style transfer with CLIP will find a version built on the frozen CLIP encoder with no trained stylization network.
+The same pipeline runs without task-specific training on three further jobs. Reconstruction recovers an image from its CLIP embedding and gives a controlled test, because the ground truth is known. Prompt-driven editing starts from an INR fitted to a photo, so "snow" or "storm" adds weather while the geometry of a road or a city stays put, without any mask. For style transfer, the reference painting is passed only through the frozen CLIP encoder, and a content loss keeps the result tied to the photo. We read this as evidence that CLIP's embedding separates style from content. The same method performs neural style transfer with CLIP, using the frozen encoder and no trained stylization network.
 
 ## Where it goes next
 

@@ -55,7 +55,7 @@ const pct = (e: number) => `${Math.round(e * 100)}%`;
     <div class="ply-model__axis" style={`--x0:${BC / 100};--x1:${(BC + (L - 1) * PITCH) / 100}`}><Slider label="Optimization step" name="clip-step" min={0} max={T} step={1} value={DEFAULT} /></div>
     <Readout label="Schedule and signal" items={[{ label: "Peak layer", value: `${s.peak + 1} of ${L}` }, { label: "Signal energy fitted", value: pct(s.energy) }]} />
   </Fragment>
-  <Fragment slot="caption">The learning rate peaks on one layer of the implicit neural representation at a time, sweeping from low to high frequencies, so layout and color settle before fine texture.</Fragment>
+  <Fragment slot="caption">The learning rate peaks on one layer of the implicit neural representation at a time, sweeping from low to high frequencies, so layout and color form before fine texture.</Fragment>
 </Model>
 <script>
   import { firstRun, easeOut } from "@dario-loi/polytope/js/firstrun.js";

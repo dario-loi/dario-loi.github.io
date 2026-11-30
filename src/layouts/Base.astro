@@ -135,17 +135,26 @@ const year = new Date().getFullYear();
         <ul class="ply-site-footer__links ply-small" role="list">
           <li id="contact">
             <EmailLink placement="footer" plain icon={false}>Email</EmailLink>
-            <noscript><span class="ply-muted">Email links need JavaScript; <a href={person.profiles.linkedin}>LinkedIn</a> works without it.</span></noscript>
+            <noscript><span class="ply-muted">Email links need JavaScript. <a href={person.profiles.linkedin}>LinkedIn</a> works without it.</span></noscript>
           </li>
-          <li><a class="ply-target" href={person.profiles.scholar} data-track="profile-link" data-track-placement="footer" data-track-label="scholar">Google Scholar</a></li>
-          <li><a class="ply-target" href={person.profiles.github} data-track="profile-link" data-track-placement="footer" data-track-label="github">GitHub</a></li>
-          <li><a class="ply-target" href={person.profiles.linkedin} data-track="profile-link" data-track-placement="footer" data-track-label="linkedin">LinkedIn</a></li>
-          <li><a class="ply-target" href={person.profiles.orcid} data-track="profile-link" data-track-placement="footer" data-track-label="orcid">ORCID</a></li>
+          {/* The home page lists the profiles in About, so its footer does not repeat them. */}
+          {!isHome && <>
+            <li><a class="ply-target" href={person.profiles.scholar} data-track="profile-link" data-track-placement="footer" data-track-label="scholar">Google Scholar</a></li>
+            <li><a class="ply-target" href={person.profiles.github} data-track="profile-link" data-track-placement="footer" data-track-label="github">GitHub</a></li>
+            <li><a class="ply-target" href={person.profiles.linkedin} data-track="profile-link" data-track-placement="footer" data-track-label="linkedin">LinkedIn</a></li>
+            <li><a class="ply-target" href={person.profiles.orcid} data-track="profile-link" data-track-placement="footer" data-track-label="orcid">ORCID</a></li>
+          </>}
+          {isHome && <>
+            <li><a class="ply-target" href={feeds[0].href}>RSS feed</a></li>
+            <li><a class="ply-target" href="/privacy/">Privacy</a></li>
+          </>}
         </ul>
-        <ul class="ply-site-footer__links ply-small" role="list">
-          {feeds.map((f) => <li><a class="ply-target" href={f.href}>{f.name} RSS</a></li>)}
-          <li><a class="ply-target" href="/privacy/">Privacy</a></li>
-        </ul>
+        {!isHome && (
+          <ul class="ply-site-footer__links ply-small" role="list">
+            <li><a class="ply-target" href={feeds[0].href}>RSS feed</a></li>
+            <li><a class="ply-target" href="/privacy/">Privacy</a></li>
+          </ul>
+        )}
       </Fragment>
       <Fragment slot="colophon">&copy; {`${year} ${person.name}`}. Built with <a href="/projects/polytope/">Polytope</a>. <a href={siteMeta.repo}>Source</a>.</Fragment>
     </SiteFooter>

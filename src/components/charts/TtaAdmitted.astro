@@ -57,7 +57,7 @@ const axisY = top + rows.length * rowH;
     <g class="axis">{ticks.map((t, i) => <text class="ply-axis-text" x={x(t)} y={axisY + 18} text-anchor={i === 0 ? "start" : "middle"}>{pct(t)}</text>)}</g>
   </svg>
   <table slot="table">
-    <thead><tr><th scope="col">Corruption</th><th scope="col">Entropy</th><th scope="col">Residual</th></tr></thead>
+    <thead><tr><th scope="col">Corruption</th><th scope="col">Entropy gate</th><th scope="col">Concept residual gate</th></tr></thead>
     <tbody>{rows.map((r) => <tr><th scope="row">{r.name}</th><td>{pct(r.entropy)}</td><td>{pct(r.residual)}</td></tr>)}</tbody>
   </table>
 </Chart>

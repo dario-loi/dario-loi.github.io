@@ -30,7 +30,7 @@ const siteLabel = (e: (typeof cvEntries)[number]) =>
         <p class="ply-mast__lede">{person.role} at {person.affiliation}.</p>
         <div class="ply-cluster cv-actions">
           {cv.pdf && <CvLink placement="cv-head" mode="download" variant="primary"><Fragment slot="download">Full CV as PDF</Fragment></CvLink>}
-          <EmailLink placement="cv-head" variant={cv.pdf ? "ghost" : "primary"} />
+          {cv.pdf ? <EmailLink placement="cv-head" variant="secondary" size="sm" /> : <EmailLink placement="cv-head" variant="primary" />}
         </div>
       </Fragment>
       {cvEntries.map((e) => (
@@ -101,7 +101,7 @@ const siteLabel = (e: (typeof cvEntries)[number]) =>
   .cv-atlas :global(.ply-atlas__stop[data-kind="Education"] .ply-label) { background: var(--cv-edu); color: var(--cv-on-edu); }
   .cv-atlas :global(.ply-atlas__stop[data-kind="Experience"] .ply-label) { background: var(--cv-exp); color: var(--cv-on-exp); }
   .cv-atlas :global(.ply-atlas__stop[data-kind="Conference"] .ply-label) { background: var(--ply-mustard-400); color: var(--ply-ink-950); }
-  :root { --cv-gold: var(--ply-mustard-700); --cv-edu: var(--ply-teal-700); --cv-on-edu: #fff; --cv-exp: var(--ply-tomato-600); --cv-on-exp: #fff; }
+  :root { --cv-gold: var(--ply-mustard-700); --cv-edu: var(--ply-teal-700); --cv-on-edu: var(--ply-white); --cv-exp: var(--ply-tomato-600); --cv-on-exp: var(--ply-white); }
   @media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) { --cv-gold: var(--ply-mustard-400); --cv-edu: var(--ply-teal-300); --cv-on-edu: var(--ply-ink-950); --cv-exp: var(--ply-tomato-400); --cv-on-exp: var(--ply-ink-950); }
   }

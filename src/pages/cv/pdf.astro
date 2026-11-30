@@ -12,7 +12,7 @@ const target = cv.pdf ?? cv.page;
 ---
 <Base title="CV (PDF)" description={`Curriculum vitae of ${person.name}, as a PDF.`} current="CV" noindex>
   <div class="ply-container cv-pdf">
-    <Empty title="Opening the CV" body="If the PDF does not open on its own, use the button below.">
+    <Empty title="Opening the CV" body="The button below opens the PDF.">
       <div class="ply-cluster" style="justify-content: center">
         <a class="ply-button" href={target} data-cv-pdf data-astro-prefetch="false" data-track="cv-download" data-track-placement="link">Open the PDF</a>
         <Button href={cv.page} variant="secondary">CV page</Button>

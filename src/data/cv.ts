@@ -46,7 +46,7 @@ const all: CvEntry[] = [
     kind: "Conference",
     ...ARLINGTON,
     from: "2026-11",
-    text: "Presented A Metacognitive Framework for Test-Time Adaptation, named a Top 3 paper of 27.",
+    text: "Presented A Metacognitive Framework for Test-Time Adaptation. Top 3 paper out of 27.",
   },
   {
     title: "Ph.D. in Computer Engineering",
@@ -58,14 +58,14 @@ const all: CvEntry[] = [
     to: "now",
   },
   {
-    title: "TDL Challenge 2026",
+    title: "Topological Deep Learning Challenge 2026",
     href: "https://www.khoury.northeastern.edu/event/the-boston-tag-party-faculty-conference/2026-08-19/",
     papers: ["tdl-challenge-2026"],
-    org: "Topological Deep Learning Challenge at TAG-DS 2026",
+    org: "2nd Conference on Topology, Algebra, and Geometry in Data Science (TAG-DS 2026)",
     kind: "Conference",
     ...BOSTON,
     from: "2026-08",
-    text: "Placed 1st of 37 in Track 1 (GNNs) and received the Excellent portfolio honorable mention, with Gabriele Onorato.",
+    text: "Placed first of 37 in the graph neural network track, with Gabriele Onorato. The team also received an Excellent portfolio honorable mention.",
   },
   {
     title: "FUSION 2026",
@@ -136,7 +136,7 @@ const all: CvEntry[] = [
     ...ROME,
     from: "2024-05",
     to: "2024-09",
-    text: "Taught both courses in the B.S. in Computer Science, covering logic gates and circuits, multiplexers and registers, counters, RISC-V programming, pipeline and cache behavior, and the design of custom instructions. Ran exams, homework, practice sessions, and one-on-one sessions with students.",
+    text: "Taught both courses in the B.S. in Computer Science. Topics were logic gates and circuits, multiplexers and registers, counters, RISC-V programming, pipeline and cache behavior, and the design of custom instructions. Ran exams, homework, practice sessions, and one-on-one sessions with students.",
   },
   {
     title: "Computer vision software engineer",
@@ -179,7 +179,7 @@ const all: CvEntry[] = [
 ];
 
 export const awards: Award[] = [
-  { text: "1st of 37 in Track 1 and Excellent portfolio honorable mention, Topological Deep Learning Challenge", year: "2026" },
+  { text: "First of 37 in the graph neural network track and Excellent portfolio honorable mention, Topological Deep Learning Challenge", year: "2026" },
   { text: "Top 3 of 27 papers, AAAI Fall Symposium on Artificial Metacognition (METACOG-26)", year: "2026" },
   { text: "Honors Program, Sapienza University of Rome: B.S. (one of eight selected) and M.S.", year: "2022 to 2025" },
 ];

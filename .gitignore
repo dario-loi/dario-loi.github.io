@@ -25,6 +25,6 @@ PRODUCT.md
 # Browser automation logs
 .playwright-mcp/
 
-# Python bytecode from scripts/plots
+# Python bytecode
 __pycache__/
 *.pyc

@@ -61,13 +61,11 @@ the margin beside the abstract. The models live in `src/components/widgets`, sha
 formulas computed in the browser, and its caption says it is not the paper's data. It is a draft
 until the entry sets `widgetLive: true`: drafts show under `npm run dev` only.
 
-Plots in the lab's style are drawn with Matplotlib from numbers printed in the paper. Each is a
-script in `scripts/plots` that holds its numbers, names the table they come from, and writes
-`src/content/publications/<slug>-plot.svg`; `scripts/plots/mentis.py` is the shared style.
-
-```sh
-.venv/bin/python scripts/plots/<slug>.py   # needs matplotlib in the venv
-```
+Plots are Polytope `BarPlot` and `LinePlot` components, one per figure in `src/components/charts`,
+with the numbers as a typed const and the paper table cited in a comment. The MDX page imports the
+component and passes `alt`, which `src/lib/llms.ts` turns into a "[Figure: ...]" line for
+`llms.txt`. A figure with no matching plot component (the GraphUniverse ranges) is built from the
+plot parts in the same folder.
 
 ## References on a paper page
 

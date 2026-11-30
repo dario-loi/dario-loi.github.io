@@ -14,6 +14,10 @@ words, paragraphs of 3-5 sentences, passive voice allowed.
 - Describe what is there. Never justify something absent ("so there is no banner", "no ads",
   "nothing is sold") and never refer to an earlier version of the site. Visitors only see the
   present site.
+- The site itself has no before and after. Copy about the site's own pages, buttons, and features
+  says what they do: "The button opens the PDF", not "now opens". This covers the site only. Time in
+  human activity stays: research ("the same model can now be run"), the field ("evaluations now
+  use"), the author's plans and story ("posts are coming", "my setup now").
 - No "What is X / What is Y" headings and no bold-label lists ("**Speed:** ..."). Use plain topic
   headings and sentences.
 - Split ", and" chains. A period and a new sentence usually read better.
@@ -21,7 +25,10 @@ words, paragraphs of 3-5 sentences, passive voice allowed.
 - No evaluative verbs borrowed from benchmarks or reviews where a plain verb works: "scored",
   "lands", "surfaces", "hits". Say what happened.
 - No anthropomorphism. Models, methods, data, and objects do not have habits, feelings, wants,
-  opinions, or lessons. "A single judge brings its own habits" becomes "a single judge adds its
+  opinions, or lessons, and inanimate subjects do not perform human acts: a symposium does not
+  "name" a paper, criteria do not "reward", a framework does not "let", a ranking does not "track".
+  Put the people in the sentence, use a passive, or state the fact ("Top 3 paper out of 27.").
+  Fragments are fine where they say it shortest. "A single judge brings its own habits" becomes "a single judge adds its
   own bias". "The column carries a lesson" becomes "the column shows". Papers stay technical.
 - Light touch: propose rewrites as before/after before applying them.
 

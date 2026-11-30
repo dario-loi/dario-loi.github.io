@@ -9,4 +9,4 @@ links:
 draft: true
 ---
 
-A command-line tool for a fictitious transport company. It keeps track of the fleet, the drivers, and the shipments, and plans delivery routes with the A* search algorithm.
+A command-line tool for a fictitious transport company. It keeps track of the fleet, the drivers, and the shipments. It plans delivery routes with the A* search algorithm.

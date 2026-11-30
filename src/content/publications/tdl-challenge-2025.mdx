@@ -89,6 +89,7 @@ cover: ./tdl-challenge-2025-card.webp
 coverAlt: "A cell complex of points, edges, and filled faces on a pale backdrop. Illustration from the challenge poster, by its organizers."
 coverCaption: "Illustration from the challenge poster, by its organizers."
 widget: tdl-lifting
+widgetLive: true
 bibtex: |
   @InProceedings{pmlr-v321-bernardez26a,
     title = 	 {Topological Deep Learning Challenge 2025: Expanding the Data Landscape},
@@ -105,10 +106,9 @@ bibtex: |
   }
 ---
 
-import LabPlot from "../../components/LabPlot.astro";
-import plot from "./tdl-challenge-2025-plot.svg?raw";
+import TdlSubmissions2025 from "../../components/charts/TdlSubmissions2025.astro";
 
-Most graph benchmarks describe a molecule as atoms joined by bonds. Chemists, however, reason about rings, functional groups, and other substructures that involve several atoms at once. Topological Deep Learning (TDL) builds neural networks for such higher-order relations, using hypergraphs, simplicial complexes, and cell complexes, yet the community has been evaluating these models on a handful of datasets (Papamarkou et al., 2024). When every new architecture is compared on the same few benchmarks, it is hard to tell whether an idea generalizes. The 2025 challenge, run at the first Topology, Algebra, and Geometry in Data Science (TAG-DS) conference, treated this as a data problem and asked the community to contribute to TopoBench, an open-source library for benchmarking topological neural networks. This page is a companion to the report.
+Most graph benchmarks describe a molecule as atoms joined by bonds. Chemists, however, reason about rings, functional groups, and other substructures that involve several atoms at once. Topological Deep Learning (TDL) builds neural networks for such higher-order relations, using hypergraphs, simplicial complexes, and cell complexes. Yet the community has been evaluating these models on a handful of datasets (Papamarkou et al., 2024). When every new architecture is compared on the same few benchmarks, it is hard to tell whether an idea generalizes. The 2025 challenge, run at the first Topology, Algebra, and Geometry in Data Science (TAG-DS) conference, treated this as a data problem. It asked the community to contribute to TopoBench, an open-source library for benchmarking topological neural networks. This page is a companion to the report.
 
 ## How the challenge worked
 
@@ -116,17 +116,15 @@ Anyone could take part by opening a pull request against TopoBench. Each request
 
 ## Datasets in the challenge
 
-The Mission A tables in the report list submissions ranging from social and citation networks (Facebook, Twitch, Coauthor_CS) and the Open Graph Benchmark to molecular graph datasets such as QM9 and MoleculeNet, protein interaction data, analog circuits, water distribution networks, and neuroscience data. The A.1 winner brought ATLAS Top Tagging, a benchmark from particle physics, into the library, and the A.2 winner contributed Cornell Labeled Nodes Hypergraphs, a set of 8 hypergraph datasets. For a researcher looking for molecular graph datasets for topological deep learning, or for hypergraph benchmarks beyond the usual citation graphs, this is a useful starting list, since all of them sit behind one interface.
+The Mission A tables in the report list submissions ranging from social and citation networks (Facebook, Twitch, Coauthor_CS) and the Open Graph Benchmark to molecular graph datasets such as QM9 and MoleculeNet, protein interaction data, analog circuits, water distribution networks, and neuroscience data. The A.1 winner brought ATLAS Top Tagging, a benchmark from particle physics, into the library, and the A.2 winner contributed Cornell Labeled Nodes Hypergraphs, a set of 8 hypergraph datasets. For a researcher looking for molecular graph datasets for topological deep learning, or for hypergraph benchmarks beyond the usual citation graphs, this is a starting list, since all of them are available through one interface.
 
-<LabPlot svg={plot} alt="Bars of submissions per category. Mission A: 25 in A.1 and 9 in A.2. Mission B: 5 in B.1 and 5 in B.2.">
-  <Fragment slot="caption">Number of submissions in each category of the two missions.</Fragment>
-</LabPlot>
+<TdlSubmissions2025 alt="Bars of submissions per category. Mission A: 25 in A.1 and 9 in A.2. Mission B: 5 in B.1 and 5 in B.2." />
 
-The count was 44 submissions from 30 teams, with most of the effort in Mission A (see the chart). Reviewers judged correctness, code quality, documentation, and tests. Model accuracy was not part of the judging. What the submissions leave behind is reusable infrastructure.
+The count was 44 submissions from 30 teams, with most of the effort in Mission A (see the chart). Reviewers judged correctness, code quality, documentation, and tests. Model accuracy was not part of the judging.
 
-## Why it matters for benchmarking
+## Benchmarking with the new datasets
 
-A shared interface makes comparisons fairer: the same model can now be run on many more graphs and higher-order datasets without custom data code. The organizers frame the next step as systematic benchmarking across the new datasets, since it is still unclear which topological domains and liftings, i.e., the conversions of a graph into a hypergraph or complex, fit which application. The on-disk loaders, in the organizers' view, make larger-scale workloads possible, which they connect to cross-domain pretraining and topological foundation models. The report lists these directions as open questions that it does not test.
+A shared interface makes comparisons fairer. The same model can now be run on many more graphs and higher-order datasets without custom data code. The organizers frame the next step as systematic benchmarking across the new datasets, since it is still unclear which topological domains and liftings, i.e., the conversions of a graph into a hypergraph or complex, fit which application. The on-disk loaders, in the organizers' view, make larger-scale workloads possible, which they connect to cross-domain pretraining and topological foundation models. The report lists these directions as open questions that it does not test.
 
 ## My contribution
 

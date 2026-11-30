@@ -18,7 +18,7 @@ export const topics: Topic[] = [
   topic("Topological deep learning", "Learning on higher-order domains such as simplicial and cell complexes, hypergraphs, and sheaves."),
   topic("Computer vision", "Recognizing, generating, and inspecting images."),
   topic("Metacognition", "Models that monitor and regulate their own processing, as studied in cognitive psychology."),
-  topic("Test-time adaptation", "Adapting a deployed model to the data it meets after training, without labels."),
+  topic("Test-time adaptation", "Adapting a deployed model to the data it receives after training, without labels."),
   topic("Anomaly detection", "Finding the rare samples or regions that depart from a model of normal data."),
   topic("Benchmarks", "Datasets, tasks, and protocols for measuring and comparing models."),
 ];

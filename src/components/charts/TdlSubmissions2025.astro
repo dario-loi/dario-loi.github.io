@@ -1,0 +1,25 @@
+---
+// TDL Challenge 2025: submissions per category (Section 3 of the report, "Submissions and
+// Winners"). Mission A had 25 submissions in A.1 and 9 in A.2; Mission B had 5 in B.1 and 5 in
+// B.2 (44 in all).
+import BarPlot from "@dario-loi/polytope/astro/BarPlot.astro";
+
+interface Props { class?: string; alt: string }
+const { class: className, alt } = Astro.props;
+
+const counts = [25, 9, 5, 5];
+if (counts.reduce((a, b) => a + b, 0) !== 44) throw new Error("TDL 2025 submissions must total 44");
+---
+<BarPlot
+  title="Submissions per category"
+  alt={alt}
+  categories={["A.1", "A.2", "B.1", "B.2"]}
+  series={[{ label: "Submissions", values: counts }]}
+  groups={[{ label: "Mission A" }, { label: "Mission B" }]}
+  group={[0, 0, 1, 1]}
+  domain={[0, 30]}
+  ticks={[0, 10, 20, 30]}
+  valueLabel="Submissions"
+  source="Section 3 of the report, 44 submissions."
+  class={className}
+/>

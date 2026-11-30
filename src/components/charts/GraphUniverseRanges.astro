@@ -1,0 +1,70 @@
+---
+// The graph characteristics GraphUniverse varies in the TDL Challenge 2026 (Section 3.1 of the
+// report): homophily at three levels (0-0.1, 0.4-0.6, 0.9-1.0), average degree at two (1-2.5, 4-5),
+// and the power-law exponent gamma at two (1.5-2 heavy-tailed, 4-5 homogeneous), 12 configurations.
+// Left: the six homophily x average-degree cells, each sampled at both gamma levels. Right: the
+// shape of the degree distribution, P(k) / P(1) = k^(-gamma), as a band per gamma range.
+// Built from the Polytope plot parts.
+import Chart from "@dario-loi/polytope/astro/Chart.astro";
+import PlotAxis from "@dario-loi/polytope/astro/PlotAxis.astro";
+import PlotDefs from "@dario-loi/polytope/astro/PlotDefs.astro";
+import PlotText from "@dario-loi/polytope/astro/PlotText.astro";
+import { formatPower, linear, log, plotId, styleOf } from "@dario-loi/polytope/astro/plot.ts";
+
+interface Props { class?: string; alt: string }
+const { class: className, alt } = Astro.props;
+
+const HOMOPHILY: [number, number][] = [[0.0, 0.1], [0.4, 0.6], [0.9, 1.0]];
+const DEGREE: [number, number][] = [[1.0, 2.5], [4.0, 5.0]];
+const GAMMA: [number, number][] = [[1.5, 2.0], [4.0, 5.0]];
+if (HOMOPHILY.length * DEGREE.length * GAMMA.length !== 12) throw new Error("GraphUniverse grid must have 12 configurations");
+
+const id = plotId("universe");
+const W = 576, H = 300, floor = 1e-7;
+const ax = linear([0, 1], [52, 268]), ay = linear([0, 6], [250, 30]);
+const bx = log([1, 20], [340, 566]), by = log([floor, 1], [250, 30]);
+const cells = HOMOPHILY.flatMap(([h0, h1]) => DEGREE.map(([d0, d1]) => ({ x: ax(h0), y: ay(d1), w: ax(h1) - ax(h0), h: ay(d0) - ay(d1) })));
+const cell = styleOf(3);
+const ks = Array.from({ length: 40 }, (_, i) => 20 ** (i / 39));
+const edge = (k: number, g: number) => `${bx(k).toFixed(1)},${by(Math.max(k ** -g, floor)).toFixed(1)}`;
+const band = ([g0, g1]: [number, number]) =>
+  `M${ks.map((k) => edge(k, g0)).join(" L")} L${ks.map((k) => edge(k, g1)).reverse().join(" L")} Z`;
+const bands = GAMMA.map((g, i) => ({ slot: i + 1, d: band(g) }));
+---
+<Chart
+  title="Ranges varied in GraphUniverse"
+  legend={[
+    { label: "Heavy-tailed, γ = 1.5 to 2", slot: 1, shape: "bar", styled: true },
+    { label: "Homogeneous, γ = 4 to 5", slot: 2, shape: "bar", styled: true },
+    { label: "Sampled cell", slot: 3, shape: "bar", styled: true },
+  ]}
+  source="Section 3.1 of the report."
+  class={className}
+>
+  <svg class="ply-plot-svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={`--w: ${W}px`} role="img"
+    aria-label={alt}>
+    <PlotDefs id={id} slots={[1, 2, 3]} />
+    <PlotText class="ply-plot__panel-title" x={52} y={14} label="Average degree" />
+    <PlotAxis side="left" scale={ay} ticks={[0, 1, 2.5, 4, 5]} at={42} from={52} to={268} />
+    <PlotAxis side="bottom" scale={ax} ticks={[0, 0.1, 0.4, 0.6, 0.9, 1]} at={270} from={30} to={250} grid={false} />
+    {cells.map((c) => (
+      <g style={`--c: ${cell.color}`}>
+        <rect class="ply-plot__bar" x={c.x} y={c.y} width={c.w} height={c.h} />
+        <rect class="ply-plot__tex-fill" x={c.x} y={c.y} width={c.w} height={c.h} fill={`url(#${id}-tex-3)`} />
+      </g>
+    ))}
+    <line class="ply-baseline" x1={52} x2={268} y1={250} y2={250} />
+    <PlotText class="ply-axis-text" x={160} y={294} label="Homophily" anchor="middle" />
+    <PlotText class="ply-plot__panel-title" x={340} y={14} label="P(k) / P(1)" />
+    <PlotAxis side="left" scale={by} ticks={[1e-6, 1e-4, 1e-2, 1]} at={330} from={340} to={566} format={formatPower} />
+    <PlotAxis side="bottom" scale={bx} ticks={[1, 2, 5, 10, 20]} at={270} from={30} to={250} grid={false} />
+    {bands.map((b) => (
+      <g style={`--c: ${styleOf(b.slot).color}`}>
+        <path class="ply-plot__bar" d={b.d} />
+        <path class="ply-plot__tex-fill" d={b.d} fill={`url(#${id}-tex-${b.slot})`} />
+      </g>
+    ))}
+    <line class="ply-baseline" x1={340} x2={566} y1={250} y2={250} />
+    <PlotText class="ply-axis-text" x={453} y={294} label="Degree k" anchor="middle" />
+  </svg>
+</Chart>

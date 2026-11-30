@@ -32,7 +32,7 @@ const markdown = (body: string, shift: number) =>
         : part
             .replace(/^import\s.+$/gm, "")
             .replace(/<Picture\b[^>]*?\balt="([^"]*)"[^>]*\/>/g, "[Figure: $1]")
-            .replace(/<LabPlot\b[^>]*?\balt="([^"]*)"[^>]*>/g, "[Figure: $1]")
+            .replace(/<(?:AutobenchCorrelation|ClipAblation|SheafSpeedup|MetacognitiveF1|TdlSubmissions2025|TdlSubmissions2026|GraphUniverseRanges)\b[^>]*?\balt="([^"]*)"[^>]*\/>/g, "[Figure: $1]")
             .replace(/<Fragment\s+slot="caption">([\s\S]*?)<\/Fragment>/g, "Caption: $1")
             .replace(/^[ \t]+(?=\[Figure|Caption:)/gm, "")
             .replace(/<Sidenote\b[^>]*>([\s\S]*?)<\/Sidenote>/g, " ($1)")
@@ -124,7 +124,7 @@ export function paperMarkdown(p: Paper, level: number) {
 }
 
 /** The per-paper file: the paper's Markdown as a document of its own. */
-export const paperDocument = (p: Paper) => `${paperMarkdown(p, 1)}\n---\n\nFrom ${person.name}'s site (${abs("/")}). Index of all papers: ${abs("/llms.txt")}.\n`;
+export const paperDocument = (p: Paper) => `${paperMarkdown(p, 1)}\n\nFrom ${person.name}'s site (${abs("/")}). Index of all papers: ${abs("/llms.txt")}.\n`;
 
 export async function llms(full: boolean) {
   const [pubs, projects, posts] = await Promise.all([entries("publications"), entries("projects"), entries("blog")]);
@@ -143,7 +143,7 @@ export async function llms(full: boolean) {
 
   push("## How to cite", "");
   push(
-    line(`Cite a paper by its final venue, using the BibTeX on its page (also as .bib and .ris files at the page address plus <id>.bib and <id>.ris, and in ${link("llms-full.txt", "/llms-full.txt")} and each paper's Markdown file). Preprints list the arXiv identifier. Papers are co-authored. The author list on each entry is the full one. Cite the paper itself.`),
+    line(`Cite a paper by its final venue, using the BibTeX on its page (also as .bib and .ris files at the page address plus <id>.bib and <id>.ris, and in ${link("llms-full.txt", "/llms-full.txt")} and each paper's Markdown file). Preprints list the arXiv identifier. Each entry gives the full author list of its co-authored paper, so cite the paper itself.`),
     "",
   );
 
@@ -218,7 +218,7 @@ export async function llms(full: boolean) {
   push("");
 
   push("## Optional", "");
-  push(`- ${link("Site RSS feed", "/rss.xml")}: Everything new, papers, projects, and posts together.`);
+  push(`- ${link("Site RSS feed", "/rss.xml")}: Everything new: papers, projects, and posts together.`);
   if (pubs.length > 0) push(`- ${link("Publications RSS feed", "/publications/rss.xml")}: New papers, with their abstracts and PDFs.`);
   if (projects.length > 0) push(`- ${link("Projects RSS feed", "/projects/rss.xml")}: New projects.`);
   if (posts.length > 0) push(`- ${link("Blog RSS feed", "/blog/rss.xml")}: New posts.`);

@@ -1,0 +1,30 @@
+---
+// Forward-time speedup of Implicit Sheaf Operators over the optimized explicit implementation by
+// stalk dimension (Table 2 of the paper, Sheaf Diffusion block, inductive, Erdos-Renyi, n = 1000,
+// m = 189,810, f = 16; column "x" as printed, for d = 2, 4, 8).
+import LinePlot from "@dario-loi/polytope/astro/LinePlot.astro";
+
+interface Props { class?: string; alt: string }
+const { class: className, alt } = Astro.props;
+
+const series = [
+  { label: "Diagonal", values: [1.38, 1.34, 1.31] },
+  { label: "Bundle", values: [2.11, 1.74, 1.73] },
+  { label: "General", values: [4.87, 2.94, 1.71] },
+];
+---
+<LinePlot
+  title="Forward-time speedup by stalk dimension"
+  alt={alt}
+  x={[2, 4, 8]}
+  xScale="point"
+  xLabels={["d = 2", "d = 4", "d = 8"]}
+  series={series}
+  domain={[0, 5]}
+  ticks={[0, 1, 2, 3, 4, 5]}
+  format={(v) => `${v}x`}
+  valueFormat={(v) => `${v.toFixed(2)}x`}
+  reference={[{ value: 1, label: "no speedup", at: "start", side: "below" }]}
+  source="Table 2 of the paper, Sheaf Diffusion on Erdős-Rényi graphs."
+  class={className}
+/>

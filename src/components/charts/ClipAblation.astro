@@ -1,0 +1,28 @@
+---
+// FID of the full Implicit Inversion model and of four ablated variants on 1,000 MS-COCO captions
+// (Table 3b of the paper, quantitative ablation study, column FID, rows i. to v.).
+import BarPlot from "@dario-loi/polytope/astro/BarPlot.astro";
+
+interface Props { class?: string; alt: string }
+const { class: className, alt } = Astro.props;
+
+const rows = [
+  { label: "i.\nCLIP^{-1}", fid: 107.1 },
+  { label: "ii.\nw/o F.O.", fid: 185.1 },
+  { label: "iii.\nw/o AWP", fid: 121.0 },
+  { label: "iv.\nw/o F.O.\n& Proc.", fid: 111.3 },
+  { label: "v.\nw/o F.O.\n& L_{blend}", fid: 119.7 },
+];
+---
+<BarPlot
+  title="FID of the full model and four ablations"
+  alt={alt}
+  categories={rows.map((r) => r.label)}
+  series={[{ label: "FID", values: rows.map((r) => r.fid) }]}
+  groups={[{ label: "Full model" }, { label: "Ablations" }]}
+  group={[0, 1, 1, 1, 1]}
+  valueLabel="FID, lower is better"
+  valueFormat={(v) => v.toFixed(1)}
+  source="Table 3b of the paper, 1,000 MS-COCO captions."
+  class={className}
+/>

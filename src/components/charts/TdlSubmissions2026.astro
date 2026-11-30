@@ -1,0 +1,26 @@
+---
+// TDL Challenge 2026: submissions per domain, grouped by track (Section 4 of the report).
+// Track 1 (GNNs) had 37 submissions; Track 2 (TNNs) had 31: simplicial 10, cellular 6,
+// hypergraph 7, combinatorial 8 (68 in all).
+import BarPlot from "@dario-loi/polytope/astro/BarPlot.astro";
+
+interface Props { class?: string; alt: string }
+const { class: className, alt } = Astro.props;
+
+const counts = [37, 10, 6, 7, 8];
+if (counts.reduce((a, b) => a + b, 0) !== 68) throw new Error("TDL 2026 submissions must total 68");
+---
+<BarPlot
+  title="Submissions per domain"
+  alt={alt}
+  categories={["Graph", "Simplicial", "Cellular", "Hypergraph", "Combinatorial"]}
+  series={[{ label: "Submissions", values: counts }]}
+  groups={[{ label: "Track 1 (GNNs)" }, { label: "Track 2 (TNNs)" }]}
+  group={[0, 1, 1, 1, 1]}
+  horizontal
+  domain={[0, 40]}
+  ticks={[0, 10, 20, 30, 40]}
+  valueLabel="Submissions"
+  source="Section 4 of the report, 68 submissions."
+  class={className}
+/>

@@ -48,7 +48,7 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
       <div class="ply-cluster home-actions" data-pagefind-ignore>
         <Button href="/publications/">Publications</Button>
         <CvLink placement="home-mast" mode="view" />
-        <EmailLink placement="home-mast" />
+        <EmailLink placement="home-mast" variant="secondary" size="sm" />
       </div>
       {latest.length > 0 && <DatedList class="home-latest" html items={latestItems("home-mast")} />}
     </div>

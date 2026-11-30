@@ -17,10 +17,10 @@ const topics = await topicLinks();
   <meta slot="head" name="referrer" content="origin" />
   <noscript slot="head"><style is:inline>.search-page__app { display: none; }</style></noscript>
   <script slot="head" is:inline>if (/[?&]q=[^&]/.test(location.search)) document.documentElement.dataset.searchPending = "";</script>
-  <Mast title="Search" lede="Papers, projects, and the CV on this site." compact wideLede rule dense />
+  <Mast title="Search" lede="Papers, projects, CV on this site." compact wideLede rule dense />
   <div class="ply-container search-page">
     <noscript>
-      <p class="search-page__nojs">Search needs JavaScript. <a href="/publications/">The publications list</a> shows every paper, and <a href="/publications/topics/">the topics page</a> groups them by subject.</p>
+      <p class="search-page__nojs">Search needs JavaScript. <a href="/publications/">The publications list</a> shows every paper. <a href="/publications/topics/">The topics page</a> groups them by subject.</p>
     </noscript>
     <ply-search-page class="search-page__app" bundle="/pagefind/">
       <form class="ply-field search-page__form" role="search" action="/search/" method="get">
@@ -124,7 +124,7 @@ const topics = await topicLinks();
       this.list.replaceChildren();
       await this.render(run);
       const n = this.results.length;
-      this.status.textContent = n ? `${n} ${n === 1 ? "result" : "results"} for "${q.length > 60 ? `${q.slice(0, 59)}...` : q}"` : `Nothing matches "${q.length > 60 ? `${q.slice(0, 59)}...` : q}". Try a shorter word.`;
+      this.status.textContent = n ? `${n} ${n === 1 ? "result" : "results"} for "${q.length > 60 ? `${q.slice(0, 59)}...` : q}"` : `0 results for "${q.length > 60 ? `${q.slice(0, 59)}...` : q}". Try a shorter word.`;
       this.idle.hidden = n > 0;
       clearTimeout(this.settle);
       // Once the reader pauses: how many results, never what was asked.
