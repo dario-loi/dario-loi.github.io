@@ -82,7 +82,7 @@ We split metacognitive monitoring in two. Correctness monitoring asks whether a 
 
 Entropy is a good correctness signal, but a poor competence signal. To measure this, we employ a ResNet-34 pretrained on ImageNet, using Imagenette, a 10-class subsample of ImageNet, as ID data, and NINCO, a dataset curated to share no classes with ImageNet, as OOD data. We degrade both with the same corruptions (Gaussian noise, defocus blur, fog and contrast), so that a monitor cannot reach a high AUROC merely by spotting the corruption. Measured by AUROC, where 1.0 is perfect monitoring and 0.5 is chance, entropy reaches 0.85 as a correctness monitor but only 0.61 as a competence monitor.
 
-This was expected, since the two notions are similar. Entropy remains a good baseline adaptation loss. Competence is what OOD gating requires, so entropy must be supplemented to work as a gate.
+Entropy remains a good baseline adaptation loss. Competence is what OOD gating requires, so entropy must be supplemented to work as a gate.
 
 Measuring the monitor in this way is itself one of the proposals of the paper. TTA protocols are evaluated by the accuracy of the adapted model, which conflates the quality of the monitor with that of the network and of the update rule. As such, we propose evaluating the meta level separately, through metrics derived from Signal Detection Theory as used in metacognition research (Fleming and Lau, 2014): metacognitive sensitivity, i.e., how well the monitor's confidence tracks correct predictions; semantic discrimination, i.e., how well it separates ID from OOD data; and corruption sensitivity, i.e., how strongly it responds to covariate shift.
 

@@ -19,8 +19,9 @@ const rows = [
   alt={alt}
   categories={rows.map((r) => r.label)}
   series={[{ label: "FID", values: rows.map((r) => r.fid) }]}
-  groups={[{ label: "Full model" }, { label: "Ablations" }]}
-  group={[0, 1, 1, 1, 1]}
+  highlight={0}
+  highlightLabel="Full model"
+  restLabel="Ablations"
   valueLabel="FID, lower is better"
   valueFormat={(v) => v.toFixed(1)}
   source="Table 3b of the paper, 1,000 MS-COCO captions."
