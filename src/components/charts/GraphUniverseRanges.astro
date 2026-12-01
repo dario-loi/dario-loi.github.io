@@ -29,6 +29,8 @@ const ks = Array.from({ length: 40 }, (_, i) => 20 ** (i / 39));
 const edge = (k: number, g: number) => `${bx(k).toFixed(1)},${by(Math.max(k ** -g, floor)).toFixed(1)}`;
 const band = ([g0, g1]: [number, number]) =>
   `M${ks.map((k) => edge(k, g0)).join(" L")} L${ks.map((k) => edge(k, g1)).reverse().join(" L")} Z`;
+const range = ([a, b]: [number, number]) => `${a} to ${b}`;
+const configs = HOMOPHILY.flatMap((h) => DEGREE.flatMap((d) => GAMMA.map((g) => ({ h: range(h), d: range(d), g: range(g) }))));
 const bands = GAMMA.map((g, i) => ({ slot: i + 1, d: band(g) }));
 ---
 <Chart
@@ -67,4 +69,8 @@ const bands = GAMMA.map((g, i) => ({ slot: i + 1, d: band(g) }));
     <line class="ply-baseline" x1={340} x2={566} y1={250} y2={250} />
     <PlotText class="ply-axis-text" x={453} y={294} label="Degree k" anchor="middle" />
   </svg>
+  <table slot="table">
+    <thead><tr><th scope="col">Homophily</th><th scope="col">Average degree</th><th scope="col">Power-law exponent</th></tr></thead>
+    <tbody>{configs.map((c) => <tr><td>{c.h}</td><td>{c.d}</td><td>{c.g}</td></tr>)}</tbody>
+  </table>
 </Chart>

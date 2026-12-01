@@ -37,7 +37,8 @@ export function track(name: string, el?: HTMLElement, extra?: Record<string, str
   if (el?.dataset.trackPlacement) data.placement = el.dataset.trackPlacement;
   if (el?.dataset.trackLabel) data.label = el.dataset.trackLabel;
   for (const [k, v] of Object.entries(extra ?? {})) data[k] = v.slice(0, 100);
-  try { return window.umami?.track(name, data); } catch {}
+  // A rejected send must not surface as an unhandled rejection; callers that wait still settle.
+  try { return Promise.resolve(window.umami?.track(name, data)).catch(() => {}); } catch {}
 }
 
 // The address is never whole in the HTML: [data-email-user] and [data-email-domain] are joined

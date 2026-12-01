@@ -9,13 +9,21 @@ import { topicNames } from "./data/topics";
 // The entries a collection loads. A production build leaves drafts out of the collection itself,
 // so nothing built from a draft (its page, styles, pictures, or a file named after it) reaches
 // the site. `astro dev` loads them all.
-const isDraft = (file: string) => /^draft:\s*true\s*$/m.test(readFileSync(file, "utf8").split("---")[1] ?? "");
+// Only the front matter block at the start of the file is read, so a "---" inside a value (a page
+// range such as 4---14) cannot hide `draft: true`. Entries in subfolders are found too.
+const isDraft = (file: string) => {
+  const block = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(readFileSync(file, "utf8"));
+  return block !== null && /^draft:\s*true\s*$/m.test(block[1]);
+};
+const draftsIn = (base: string, dir = ""): string[] =>
+  readdirSync(`${base}/${dir}`, { withFileTypes: true }).flatMap((f) => {
+    const rel = dir ? `${dir}/${f.name}` : f.name;
+    if (f.isDirectory()) return draftsIn(base, rel);
+    return /\.mdx?$/.test(f.name) && !f.name.startsWith("_") && isDraft(`${base}/${rel}`) ? [rel] : [];
+  });
 const entriesIn = (base: string) =>
   glob({
-    pattern: [
-      "**/[^_]*.{md,mdx}",
-      ...(import.meta.env.PROD ? readdirSync(base).filter((f) => /\.mdx?$/.test(f) && isDraft(`${base}/${f}`)).map((f) => `!${f}`) : []),
-    ],
+    pattern: ["**/[^_]*.{md,mdx}", ...(import.meta.env.PROD ? draftsIn(base).map((f) => `!${f}`) : [])],
     base,
   });
 
@@ -47,6 +55,9 @@ const blog = defineCollection({
       /** The cover as a dark page shows it, for a light screenshot that would glare there. */
       coverDark: image().optional(),
       draft: z.boolean().default(false),
+    }).superRefine((d, ctx) => {
+      // A cover that is not described would read as a decorative picture to a screen reader.
+      if (d.cover && !d.coverAlt) ctx.addIssue({ code: "custom", message: "cover needs coverAlt", path: ["coverAlt"] });
     }),
 });
 
@@ -127,6 +138,10 @@ const publications = defineCollection({
       widgetLive: z.boolean().default(false),
       draft: z.boolean().default(false),
     }).superRefine((d, ctx) => {
+      // A cover needs its description (the caption, when there is one, describes it on the paper
+      // page), and the key figure needs its alt text.
+      if (d.cover && !d.coverAlt && !d.coverCaption) ctx.addIssue({ code: "custom", message: "cover needs coverAlt or coverCaption", path: ["coverAlt"] });
+      if (d.figure && !d.figureAlt) ctx.addIssue({ code: "custom", message: "figure needs figureAlt", path: ["figureAlt"] });
       // Every affiliation number points at a listed affiliation.
       for (const a of d.authors) for (const n of a.affiliations) {
         if (n > d.affiliations.length) ctx.addIssue({ code: "custom", message: `${a.name}: affiliation ${n} is not in the ${d.affiliations.length} listed`, path: ["authors"] });

@@ -15,7 +15,7 @@ const topics = await topicLinks();
 ---
 <Base title="Search" barSearch={false} description={`Search the papers, projects, and CV of ${person.name}.`} noindex crumbs={[{ name: person.name, href: "/" }, { name: "Search", href: "/search/" }]}>
   <meta slot="head" name="referrer" content="origin" />
-  <noscript slot="head"><style is:inline>.search-page__app { display: none; }</style></noscript>
+  <noscript slot="head"><style is:inline>.search-page .search-page__app { display: none !important; }</style></noscript>
   <script slot="head" is:inline>if (/[?&]q=[^&]/.test(location.search)) document.documentElement.dataset.searchPending = "";</script>
   <Mast title="Search" lede="Papers, projects, CV on this site." compact wideLede rule dense />
   <div class="ply-container search-page">
@@ -98,7 +98,14 @@ const topics = await topicLinks();
     private load() {
       return (this.pf ??= import(/* @vite-ignore */ `${this.getAttribute("bundle") ?? "/pagefind/"}pagefind.js`)
         .then(async (pf) => { await pf.options({ baseUrl: "/" }); await pf.init?.(); return pf; })
-        .catch(() => null));
+        // A failed load is not kept, so the next query tries the bundle again.
+        .catch(() => { this.pf = null; return null; }));
+    }
+    private unavailable() {
+      this.list.replaceChildren();
+      this.more.hidden = true;
+      this.idle.hidden = false;
+      this.status.textContent = "Search is not available right now. The publications list shows every paper.";
     }
     private empty() {
       this.list.replaceChildren();
@@ -111,18 +118,19 @@ const topics = await topicLinks();
       const run = ++this.run;
       if (!q) return this.empty();
       const pf = await this.load();
-      if (!pf) {
+      if (!pf) return this.unavailable();
+      try {
+        const found = wait ? await pf.debouncedSearch(q, {}, wait) : await pf.search(q);
+        if (found === null || run !== this.run) return;
+        this.results = found.results;
+        this.shown = 0;
         this.list.replaceChildren();
-        this.more.hidden = true;
-        this.status.textContent = "Search is not available right now. The publications list shows every paper.";
+        if (!(await this.render(run))) return;
+      } catch {
+        if (run === this.run) this.unavailable();
         return;
       }
-      const found = wait ? await pf.debouncedSearch(q, {}, wait) : await pf.search(q);
-      if (found === null || run !== this.run) return;
-      this.results = found.results;
-      this.shown = 0;
-      this.list.replaceChildren();
-      await this.render(run);
+      if (run !== this.run) return;
       const n = this.results.length;
       this.status.textContent = n ? `${n} ${n === 1 ? "result" : "results"} for "${q.length > 60 ? `${q.slice(0, 59)}...` : q}"` : `0 results for "${q.length > 60 ? `${q.slice(0, 59)}...` : q}". Try a shorter word.`;
       this.idle.hidden = n > 0;
@@ -130,13 +138,21 @@ const topics = await topicLinks();
       // Once the reader pauses: how many results, never what was asked.
       this.settle = window.setTimeout(() => this.dispatchEvent(new CustomEvent("ply-search:results", { bubbles: true, detail: { bucket: n === 0 ? "0" : n <= 5 ? "1-5" : "6+" } })), 800);
     }
-    async render(run = this.run) {
+    /** Draws the next page of results; false when it failed or a newer search replaced this one. */
+    async render(run = this.run): Promise<boolean> {
       const batch = this.results.slice(this.shown, this.shown + PAGE);
-      const data = await Promise.all(batch.map((r) => r.data()));
-      if (run !== this.run) return;
+      let data: any[];
+      try {
+        data = await Promise.all(batch.map((r) => r.data()));
+      } catch {
+        if (run === this.run) this.unavailable();
+        return false;
+      }
+      if (run !== this.run) return false;
       for (const d of data) this.list.append(...this.hits(d));
       this.shown += batch.length;
       this.more.hidden = this.shown >= this.results.length;
+      return true;
     }
     private hit(type: string, url: string, title: string, html?: string, kind?: string, summary?: string) {
       const li = el("li", `ply-search__hit ply-search__hit--${type}`);
@@ -175,7 +191,9 @@ const topics = await topicLinks();
   /* A visit that comes with ?q= reserves a screen for the results, so the footer waits below the fold
      while they load, whether they fill the screen, fill part of it, or none arrive. */
   :global(html[data-search-pending]) .search-page { min-height: 100svh; }
-  .search-page__app { display: grid; gap: var(--ply-space-4); max-width: 52rem; }
+  .search-page__app { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ply-space-4); max-width: 52rem; }
+  /* A long unbroken word in a query or an excerpt wraps inside the column. */
+  .search-page__app, .search-page__results { overflow-wrap: anywhere; }
   .search-page__form { max-width: none; }
   .search-page__row { display: flex; flex-wrap: wrap; gap: var(--ply-space-3); }
   .search-page__row .ply-input { flex: 1 1 16rem; min-width: 0; }

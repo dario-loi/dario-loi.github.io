@@ -19,7 +19,7 @@ const description = `Machine learning papers by ${person.name} with abstracts, P
 // The topics a paper lists, in the order of the topic list.
 const used = topics.map((t) => t.name).filter((name) => pubs.some((p) => p.data.topics.includes(name)));
 ---
-<Base kind="Pages" title="Publications" description={description} current="Publications" schema={[papersPage(pubs, description)]} math={hasMath(...pubs.map((p) => p.data.tldr))} crumbs={[{ name: person.name, href: "/" }, { name: "Publications", href: "/publications/" }]}>
+<Base kind="Pages" title="Publications" description={description} current="Publications" noindex={n === 0} schema={[papersPage(pubs, description)]} math={hasMath(...pubs.map((p) => p.data.tldr))} crumbs={[{ name: person.name, href: "/" }, { name: "Publications", href: "/publications/" }]}>
   <Mast title="Publications" compact wideLede rule dense />
   <div class="ply-container">
     {n === 0 ? (

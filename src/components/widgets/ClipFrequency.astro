@@ -46,8 +46,8 @@ const pct = (e: number) => `${Math.round(e * 100)}%`;
       {s.m.map((m, i) => <rect class={i === s.peak ? "ply-m-move" : "ply-m-chalk-fill"} x={bx(i)} y={BASE - BH * m} width={BW} height={BH * m} />)}
     </g>
     <line class="ply-m-rule" x1="4" y1={BASE + 0.8} x2="96" y2={BASE + 0.8} stroke-width="0.4" />
-    <text class="ply-m-text-quiet" x="4" y="27" font-size="3.6">low</text>
-    <text class="ply-m-text-quiet" x="96" y="27" font-size="3.6" text-anchor="end">high</text>
+    <text class="ply-m-text-quiet" x="4" y="27" font-size="3.9">low</text>
+    <text class="ply-m-text-quiet" x="96" y="27" font-size="3.9" text-anchor="end">high</text>
     <path class="ply-m-quiet" d={target} stroke-width="0.4" />
     <path class="ply-m-chalk" d={sig(s.p)} stroke-width="0.6" data-line />
   </svg>

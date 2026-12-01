@@ -29,7 +29,7 @@ const target = cv.pdf ?? cv.page;
   if (link) {
     const loaded = new Promise((r) => (document.readyState === "complete" ? r(0) : addEventListener("load", r, { once: true })));
     const sent = loaded.then(() => track("cv-download", link));
-    Promise.race([sent, new Promise((r) => setTimeout(r, 2000))]).finally(() => location.replace(link.href));
+    Promise.race([sent, new Promise((r) => setTimeout(r, 2000))]).catch(() => {}).finally(() => location.replace(link.href));
   }
 </script>
 </Base>

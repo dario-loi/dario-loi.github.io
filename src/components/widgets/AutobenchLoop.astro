@@ -66,6 +66,7 @@ const ROW = [5, 15, 25, 35];
       <dt>Largest weight</dt><dd data-max>{st.max.toFixed(2)}</dd>
     </dl>
     <Button variant="secondary" size="sm" class="abl__new" data-new>New ratings</Button>
+    <p class="ply-visually-hidden" aria-live="polite" data-live></p>
   </Fragment>
   <Fragment slot="caption">Four toy models rate one another. Their weights as judges start equal, then follow each model's running score as a contestant.</Fragment>
 </Model>
@@ -130,9 +131,22 @@ const ROW = [5, 15, 25, 35];
     let player: Player | undefined;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     // New ratings replay the run on them (0 to 12), unless motion is reduced: then they just redraw.
+    // The live line speaks once the new ratings have settled (after the replay, when there is one).
+    const live = $("[data-live]");
+    let announce = false;
+    const speak = () => {
+      if (!announce) return;
+      announce = false;
+      const words = `New ratings. Ranking ${rankEl.textContent}. Largest weight ${maxEl.textContent}.`;
+      // Set a tick after the clear, so the same words announce again.
+      setTimeout(() => text(live, words), 0);
+    };
     $("[data-new]").addEventListener("click", () => {
       seed = (seed * 31 + 17) >>> 0; model = run(seed);
-      if (player && !still.matches) player.replay(); else { draw(); say(); }
+      announce = false;
+      text(live, "");
+      // replay() ends any run in flight first, and that end must not speak: arm after it returns.
+      if (player && !still.matches) { player.replay(); announce = true; } else { draw(); say(); announce = true; speak(); }
     });
     say();
 
@@ -161,6 +175,8 @@ const ROW = [5, 15, 25, 35];
         text(out!, input.value);
         draw();
         say();
+        // A run cut short (by a touch on the controls or a new replay) says nothing; the next end does.
+        if (cancelled) announce = false; else speak();
       },
     });
   }

@@ -14,7 +14,7 @@ const projects = await entries("projects");
 const n = projects.length;
 const description = `Software and research projects by ${person.name}, including the Polytope design system, computer vision and graphics code, and machine learning tools, with source.`;
 ---
-<Base kind="Pages" title="Projects" description={description} current="Projects" schema={[projectsPage(projects, description)]} crumbs={[{ name: person.name, href: "/" }, { name: "Projects", href: "/projects/" }]}>
+<Base kind="Pages" title="Projects" description={description} current="Projects" noindex={n === 0} schema={[projectsPage(projects, description)]} crumbs={[{ name: person.name, href: "/" }, { name: "Projects", href: "/projects/" }]}>
   <Mast title="Projects" lede="Research software and open source." compact wideLede rule dense />
   <div class="ply-container projects">
     {n === 0 ? (

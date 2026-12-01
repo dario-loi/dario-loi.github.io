@@ -52,12 +52,12 @@ const label = `Two bell curves on a score axis, in-distribution centered at 0 an
     <path class="ply-m-note" data-ood-area d={area(cue.d, t0)}></path>
     <path class="ply-m-chalk-fill" fill-opacity="0.18" data-id-area d={area(0, t0)}></path>
     <line class="ply-m-rule" x1={X(X0)} y1={BASE} x2={X(X1)} y2={BASE} stroke-width="0.4"></line>
-    {[-2, 0, 2, 4].map((s) => <text class="ply-m-text-quiet ply-m-num" x={X(s)} y="50" font-size="3.6" text-anchor="middle">{s}</text>)}
-    <text class="ply-m-text-quiet" x="95" y="54.5" font-size="3.4" text-anchor="end">score</text>
+    {[-2, 0, 2, 4].map((s) => <text class="ply-m-text-quiet ply-m-num" x={X(s)} y="50" font-size="3.9" text-anchor="middle">{s}</text>)}
+    <text class="ply-m-text-quiet" x="95" y="54.5" font-size="3.9" text-anchor="end">score</text>
     <path class="ply-m-chalk" data-ood-line d={curve(cue.d)} stroke-width="0.7"></path>
     <path class="ply-m-chalk" data-id-line d={curve(0)} stroke-width="0.7"></path>
-    <text class="ply-m-text" x={X(-1.1)} y="22" font-size="4" text-anchor="end">ID</text>
-    <text class="ply-m-text" data-ood-label x={X(cue.d + 1.1)} y="22" font-size="4">OOD</text>
+    <text class="ply-m-text" x={X(-1.1)} y="22" font-size="4.2" text-anchor="end">ID</text>
+    <text class="ply-m-text" data-ood-label x={X(cue.d + 1.1)} y="22" font-size="4.2">OOD</text>
     <line class="ply-m-move-line" data-gate-line x1={X(t0)} y1="5" x2={X(t0)} y2={BASE} stroke-width="0.7"></line>
     <circle class="ply-m-move" data-gate-ball cx={X(t0)} cy={BASE} r="1.9"></circle>
   </svg>
@@ -70,6 +70,7 @@ const label = `Two bell curves on a score axis, in-distribution centered at 0 an
       <dt>ID admitted</dt><dd data-id-out>{idAdm}</dd>
       <dt>OOD admitted</dt><dd data-ood-out>{oodAdm}</dd>
     </dl>
+    <p class="ply-visually-hidden" aria-live="polite" data-live></p>
   </Fragment>
   <Fragment slot="caption">Two Gaussians whose separation matches the AUROC the paper measures for each cue, 0.61 for entropy and 0.91 for the concept residual (FACE). Samples with a score below the threshold are admitted.</Fragment>
 </Model>
@@ -107,6 +108,9 @@ const label = `Two bell curves on a score axis, in-distribution centered at 0 an
     const q = (s: string) => fig.querySelector(s);
     const slider = q("#tta-threshold") as HTMLInputElement;
     const sliderOut = fig.querySelector("[data-ply-slider] output");
+    const live = q("[data-live]");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let announce = false;
     const active = () => q('[data-cues] [aria-pressed="true"]') as HTMLElement;
     let lastD = NaN, lastT = NaN;
     // Draw the gate at threshold t. Words for assistive tech are set only when `say` is true.
@@ -157,13 +161,20 @@ const label = `Two bell curves on a score axis, in-distribution centered at 0 an
         text(sliderOut, t.toFixed(2));
         render(t, false);
       },
-      end() {
+      end(cancelled) {
         slider.step = step;
         text(sliderOut, Number(slider.value).toFixed(2));
         lastT = NaN;
         render();
+        if (cancelled) announce = false;
+        if (announce) {
+          announce = false;
+          const words = `${active().textContent?.trim()} cue. Threshold ${Number(slider.value).toFixed(2)}, ${q("[data-id-out]")?.textContent} of in-distribution and ${q("[data-ood-out]")?.textContent} of out-of-distribution samples admitted.`;
+          // Set a tick after the clear, so the same words announce again.
+          setTimeout(() => text(live, words), 0);
+        }
       },
     });
-    q("[data-cues]")?.addEventListener("ply-change", () => { rest = dflt(Number(active().dataset.d)); player.replay(); });
+    q("[data-cues]")?.addEventListener("ply-change", () => { rest = dflt(Number(active().dataset.d)); announce = false; text(live, ""); if (still.matches) { announce = true; player.replay(); } else { player.replay(); announce = true; } });
   }
 </script>

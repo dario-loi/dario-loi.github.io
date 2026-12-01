@@ -85,10 +85,12 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
       </div>
     </section>
 
-    <section id="publications" class="home-section" aria-labelledby="publications-h">
-      <SectionHead id="publications-h" title={selected.length > 0 ? "Selected publications" : "Publications"} rule mark="publications" more={{ label: "All publications", href: "/publications/" }} />
-      <PubList pubs={pubRows} me={person.name} label={false} fold={12} />
-    </section>
+    {pubRows.length > 0 && (
+      <section id="publications" class="home-section" aria-labelledby="publications-h">
+        <SectionHead id="publications-h" title={selected.length > 0 ? "Selected publications" : "Publications"} rule mark="publications" more={{ label: "All publications", href: "/publications/" }} />
+        <PubList pubs={pubRows} me={person.name} label={false} fold={12} />
+      </section>
+    )}
 
     {featured.length > 0 && (
       <section class="home-section" aria-labelledby="projects-h">

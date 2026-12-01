@@ -56,6 +56,14 @@ const shareCard = (ogCards as Record<string, { src: string }>)[`/publications/${
 const changed = lastmod(`/publications/${pub.id}/`);
 const modified = changed && new Date(changed) > d.date ? new Date(changed) : undefined;
 const code = paperCodeNode(pub);
+// The link-preview summary: the plain text of the description, TL;DR, or abstract, cut at a word
+// when it runs past 155 characters (TeX and emphasis are removed first, so none is cut in half).
+const metaDescription = (() => {
+  const text = plain(d.description ?? d.tldr ?? d.abstract).replace(/\s+/g, " ").trim();
+  if (text.length <= 155) return text;
+  const cut = text.slice(0, 154);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "")}...`;
+})();
 // A model that is still a draft shows under `npm run dev` only.
 const Widget = d.widget && (d.widgetLive || import.meta.env.DEV) ? widgets[d.widget] : undefined;
 ---
@@ -63,7 +71,7 @@ const Widget = d.widget && (d.widgetLive || import.meta.env.DEV) ? widgets[d.wid
   kind="Papers"
   title={d.shortTitle ?? d.title}
   unnamed
-  description={plain(d.description ?? d.tldr ?? d.abstract.slice(0, 155))}
+  description={metaDescription}
   current="Publications"
   noindex={d.draft}
   markdown={`/publications/${pub.id}/index.md`}

@@ -37,7 +37,7 @@ const dirs = EDGES.flatMap(([u, v]) => [[u, v], [v, u]]);
 <Model name="iso-operator" title="One diffusion step, timed" draft={import.meta.env.DEV && draft}>
   <svg viewBox="0 0 100 56" role="img" aria-label={sentence(D0)} data-d={D0}>
     <path class="ply-m-rule" d="M3 28.5H97" stroke-width="0.3" />
-    <g class="ply-m-text" font-size="3.8">
+    <g class="ply-m-text" font-size="3.9">
       <text x={IX} y={TOPS[0] - 2.4}>Explicit</text>
       <text x={IX} y={TOPS[1] - 2.4}>ISO</text>
     </g>
@@ -65,13 +65,13 @@ const dirs = EDGES.flatMap(([u, v]) => [[u, v], [v, u]]);
     <line class="ply-m-move-line" stroke-width="0.6" x1={TX0} y1={TOPS[1] + IW / 2} x2={TX1} y2={TOPS[1] + IW / 2} data-trail="i" />
     <circle class="ply-m-chalk-fill" cx={TX1} cy={TOPS[0] + IW / 2} r="1.6" data-ball="e" />
     <circle class="ply-m-move" cx={TX1} cy={TOPS[1] + IW / 2} r="1.6" data-ball="i" />
-    <g class="ply-m-text ply-m-num" font-size="3.8" text-anchor="end">
+    <g class="ply-m-text ply-m-num" font-size="3.9" text-anchor="end">
       <text class="iso-time" x="98" y={TOPS[0] + IW / 2 - 3.6} data-time="e" data-on>{f2(E0)} ms</text>
       <text class="iso-time" x="98" y={TOPS[1] + IW / 2 - 3.6} data-time="i" data-on>{f2(I0)} ms</text>
     </g>
     <g class="iso-payoff" data-payoff data-on>
-      <text class="ply-m-chalk-fill" font-size="12" x="30.5" y={TOPS[1] + IW / 2 - 2.3} data-payoff-num>{f2(E0 / I0)}&times;</text>
-      <text class="ply-m-text-quiet" font-size="3.6" x="68" y={TOPS[1] + IW / 2 - 2.3}>faster</text>
+      <text class="ply-m-chalk-fill" font-size="11.2" x="30.5" y={TOPS[1] + IW / 2 - 2.3} data-payoff-num>{f2(E0 / I0)}&times;</text>
+      <text class="ply-m-text-quiet" font-size="3.9" x="67.2" y={TOPS[1] + IW / 2 - 2.3}>faster</text>
     </g>
   </svg>
   <Fragment slot="controls">
