@@ -38,6 +38,12 @@ const portraitNode = (): Node => ({
   caption: person.name,
   creator: { "@id": personId },
   creditText: person.name,
+  copyrightNotice: person.photoRights.notice,
+  copyrightHolder: { "@id": personId },
+  copyrightYear: 2026,
+  // The terms live on the privacy page; the same page says how to ask for other uses.
+  license: abs(person.photoRights.page),
+  acquireLicensePage: abs(person.photoRights.page),
 });
 
 const sapienza = { "@type": "CollegeOrUniversity", name: person.alumniOf, url: "https://www.uniroma1.it/" };

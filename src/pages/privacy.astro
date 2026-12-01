@@ -4,7 +4,7 @@ import PostHeader from "@dario-loi/polytope/astro/PostHeader.astro";
 import { analytics, person } from "../site";
 const on = Boolean(analytics.websiteId);
 ---
-<Base title="Privacy" description="How this site counts visits in aggregate with Umami, and the one setting your browser keeps." crumbs={[{ name: person.name, href: "/" }, { name: "Privacy", href: "/privacy/" }]}>
+<Base title="Privacy" description="How this site counts visits in aggregate with Umami, the one setting your browser keeps, and the terms for my photo." crumbs={[{ name: person.name, href: "/" }, { name: "Privacy", href: "/privacy/" }]}>
   <div class="ply-container">
     <PostHeader title="Privacy" stop lede="I count visits to this site in aggregate. It shows me which pages people find useful." />
   </div>
@@ -17,6 +17,8 @@ const on = Boolean(analytics.websiteId);
       <p>Search runs in your browser on an index it downloads from this site. The words you type stay on your device. I see that a search happened, roughly how many results it found, and which kind of page was opened.</p>
       <h2>Cookies and storage</h2>
       <p>If you switch between light and dark themes, your browser remembers the choice. The next page then opens the same way. That setting stays on your device.</p>
+      <h2 id="photo">Photo</h2>
+      <p>{person.photoRights.notice}. {person.photoRights.terms} For other uses, email me through the link in the footer.</p>
       <h2>Contact</h2>
       <p>If you have questions, use the email link in the footer.</p>
     </div>

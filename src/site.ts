@@ -14,6 +14,12 @@ export const person = {
   alumniOf: "Sapienza University of Rome",
   /** A square headshot in public/, for search engines; the pages do not show it. */
   photo: "/dario-loi.jpg",
+  /** The terms for the photo, shown on the privacy page (#photo) and carried in its metadata. */
+  photoRights: {
+    notice: "\u00A9 2026 Dario Loi",
+    terms: "Permission granted to reproduce for press, event programs, and speaker biographies with attribution. All other rights reserved.",
+    page: "/privacy/#photo",
+  },
   /** The one-line description under the name, in search results, and in link previews. */
   lede: "Ph.D. student in Computer Engineering at Northeastern University, working on topological deep learning and sheaf neural networks.",
   /** The address is split so it never appears whole in the HTML; js builds the mailto on use. */
@@ -24,6 +30,9 @@ export const person = {
     linkedin: "https://www.linkedin.com/in/dario-loi",
     openreview: "https://openreview.net/profile?id=~Dario_Loi1",
     orcid: "https://orcid.org/0009-0006-3753-5668",
+    dblp: "https://dblp.org/pid/409/1780.html",
+    semanticscholar: "https://www.semanticscholar.org/author/2381985459",
+    scopus: "https://www.scopus.com/authid/detail.uri?authorId=60116072400",
     wikidata: "https://www.wikidata.org/wiki/Q142164401",
   },
 };
