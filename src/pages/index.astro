@@ -48,7 +48,7 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
       <div class="ply-cluster home-actions" data-pagefind-ignore>
         <Button href="/publications/">Publications</Button>
         <CvLink placement="home-mast" mode="view" />
-        <EmailLink placement="home-mast" variant="secondary" size="sm" />
+        <EmailLink placement="home-mast" variant="secondary" />
       </div>
       {latest.length > 0 && <DatedList class="home-latest" html items={latestItems("home-mast")} />}
     </div>
@@ -161,12 +161,21 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
     :global(.home-latest) { display: grid; margin-top: auto; padding-top: var(--ply-space-5); }
     .home-latest-phone { display: none; }
   }
-  @media (min-width: 80rem) and (max-width: 89.99rem) { .home-latest :global(li:nth-child(3)) { display: none; } }
+  @media (min-width: 80rem) and (max-width: 89.99rem) { :global(.home-latest li:nth-child(3)) { display: none; } }
+  /* The exhibit column takes up to 46% of the mast, 42rem at most (Polytope: 40%, 35rem), so on a wide screen the
+     model stands as tall as the left column and the two end near the same line. */
+  @media (min-width: 80rem) {
+    :global(.home-mast.ply-mast) { grid-template-columns: minmax(0, 1fr) minmax(0, min(42rem, 46%)); }
+  }
   .home-section { margin-top: var(--ply-space-7); }
   /* The mast's bottom padding already separates it from About; About's own rule is the divider. */
   .home-section:first-child { margin-top: 0; }
   /* The section's own rule is the top line of its list; the first year's rule would double it. */
   .home-section :global(.ply-wall__year:first-of-type) { border-top: 0; padding-top: 0; }
+  /* The year stays in its rail while the list under it scrolls past, as a newspaper's column head does. */
+  @media (min-width: 48rem) {
+    .home-section :global(.ply-wall__label) { position: sticky; top: var(--ply-space-5); align-self: start; }
+  }
   .home-about { display: grid; gap: var(--ply-space-4) var(--ply-space-6); }
   .home-about__label { display: grid; gap: var(--ply-space-4); align-content: start; justify-items: start; }
   /* The portrait hangs in the label column under the heading, on the chrome edge, as wide as the
@@ -178,7 +187,22 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
   .home-about__figure figcaption b { color: var(--ply-color-text); }
   .home-about__portrait { width: 12rem; height: auto; aspect-ratio: 1; outline: var(--ply-border-hair) solid var(--ply-color-rule); outline-offset: -1px; }
   .home-about__links { display: grid; gap: var(--ply-space-3); align-content: start; justify-items: start; }
-  .home-profiles { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--ply-space-2); }
+  .home-profiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ply-space-2); width: 100%; }
+  .home-profiles .ply-button { width: 100%; justify-content: flex-start; }
+  /* On a phone the portrait and its wall label hang side by side, the label at the photo's foot,
+     so the row is full and the text starts sooner. The buttons share the width: Publications on
+     top, the other two under it. */
+  @media (max-width: 39.99rem) {
+    .home-about__figure { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: end; column-gap: var(--ply-space-4); }
+    .home-about__portrait { width: 100%; }
+    .home-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .home-actions > :global(:first-child) { grid-column: 1 / -1; }
+    .home-actions { align-items: stretch; }
+    .home-actions > :global(.ply-button) { width: 100%; justify-content: center; }
+  }
+  /* Polytope caps a stacked side exhibit at 24rem (layout.css:28), which at 40-48rem or 200% zoom
+     leaves a block beside the panel. On this page the panel takes the column's width. */
+  :global(.home-mast .ply-mast__exhibit) { max-width: none; }
   /* From 40rem (a tablet, a phone on its side) the portrait stands beside the text, so it does not
      sit alone above an empty half of the row. */
   @media (min-width: 40rem) {
@@ -195,12 +219,22 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
   /* The links stand in a third column from 72rem; narrower, they run in a row under the text. */
   @media (min-width: 72rem) {
     .home-about { grid-template-columns: var(--ply-layout-toc) minmax(0, var(--ply-layout-measure)) minmax(0, 1fr); }
-    /* The links block ends on the section's right edge, the rule's and "All publications"; its label and buttons stay left-aligned inside it. */
-    .home-about__links { grid-column: 3; justify-self: end; }
-    .home-profiles { flex-direction: column; align-items: stretch; width: 12rem; }
-    .home-profiles .ply-button { width: 100%; justify-content: flex-start; }
+    /* The links take the rest of the row, one grid gap after the text, and end on the section's
+       right edge, the rule's and "All publications". The buttons stack in the narrow remainder and
+       go two by two when it is wide. */
+    .home-about__links { grid-column: 3; justify-self: stretch; }
+    .home-profiles { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); width: 100%; }
   }
   .home-close { display: grid; gap: var(--ply-space-4); }
+  /* From 40rem the buttons share the heading's row, on the section's right edge as "All projects"
+     does in the sections above, and the line sits under the heading. */
+  @media (min-width: 40rem) {
+    .home-close { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .home-close > :global(.ply-rule) { grid-column: 1 / -1; }
+    .home-close > :global(.ply-section-head) { grid-column: 1; grid-row: 2; }
+    .home-close > :global(.ply-cluster) { grid-column: 2; grid-row: 2; }
+    .home-close__text { grid-column: 1 / -1; grid-row: 3; }
+  }
   .home-close :global(.ply-section-head) { margin-bottom: 0; }
   .home-close__text { font-size: var(--ply-size-lg); line-height: var(--ply-leading-normal); max-width: var(--ply-layout-measure); }
 </style>
