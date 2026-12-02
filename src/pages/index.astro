@@ -172,10 +172,6 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
   .home-section:first-child { margin-top: 0; }
   /* The section's own rule is the top line of its list; the first year's rule would double it. */
   .home-section :global(.ply-wall__year:first-of-type) { border-top: 0; padding-top: 0; }
-  /* The year stays in its rail while the list under it scrolls past, as a newspaper's column head does. */
-  @media (min-width: 48rem) {
-    .home-section :global(.ply-wall__label) { position: sticky; top: var(--ply-space-5); align-self: start; }
-  }
   .home-about { display: grid; gap: var(--ply-space-4) var(--ply-space-6); }
   .home-about__label { display: grid; gap: var(--ply-space-4); align-content: start; justify-items: start; }
   /* The portrait hangs in the label column under the heading, on the chrome edge, as wide as the
@@ -200,9 +196,6 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
     .home-actions { align-items: stretch; }
     .home-actions > :global(.ply-button) { width: 100%; justify-content: center; }
   }
-  /* Polytope caps a stacked side exhibit at 24rem (layout.css:28), which at 40-48rem or 200% zoom
-     leaves a block beside the panel. On this page the panel takes the column's width. */
-  :global(.home-mast .ply-mast__exhibit) { max-width: none; }
   /* From 40rem (a tablet, a phone on its side) the portrait stands beside the text, so it does not
      sit alone above an empty half of the row. */
   @media (min-width: 40rem) {
