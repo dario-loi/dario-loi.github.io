@@ -97,9 +97,10 @@ export const pubRow = (p: CollectionEntry<"publications">): Pub => ({
     .map(({ label, href }) => ({ label, href })),
 });
 
-/** A project card's way to the code: the repository link from the project's front matter, as
- *  Polytope's Card shows its link row. A project with no code link gets none. */
+/** A project card's link row: the live demo, when the project has one, and the repository link,
+ *  from the project's front matter, as Polytope's Card shows them. Other links stay on the
+ *  project's page. */
 export const projectCardLinks = (p: CollectionEntry<"projects">, placement: string) =>
   p.data.links
-    .filter((l) => l.icon === "code")
+    .filter((l) => l.icon === "code" || l.label === "Live demo")
     .map((l) => ({ label: l.label, href: l.href, attrs: { "aria-label": `${l.label} for ${p.data.title}`, "data-track": "project-link", "data-track-placement": placement, "data-track-label": `${p.id}:${l.label}` } }));

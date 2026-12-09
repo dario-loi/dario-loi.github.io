@@ -52,7 +52,7 @@
   "/projects/stemsep/": {
     "src": "/og/projects-stemsep.jpg",
     "type": "image/jpeg",
-    "alt": "StemSep. The StemSep web interface: an input panel above waveform players, one for each separated stem."
+    "alt": "StemSep. The StemSep web interface: upload, link, and model inputs on the left, with six stem players and the original track on the right."
   },
   "/publications/": {
     "src": "/og/publications.png",
