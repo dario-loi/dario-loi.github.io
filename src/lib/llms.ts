@@ -56,6 +56,7 @@ const profileNames: Record<keyof typeof person.profiles, string> = {
   linkedin: "LinkedIn",
   wikidata: "Wikidata",
   openalex: "OpenAlex",
+  arxiv: "arXiv",
   mentis: "Mentis Laboratory",
 };
 
