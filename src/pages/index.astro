@@ -47,6 +47,7 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
     <div slot="after" class="home-after" data-pagefind-ignore>
       <div class="ply-cluster home-actions" data-pagefind-ignore>
         <Button href="/publications/">Publications</Button>
+        <a class="ply-button ply-button--secondary" href={person.profiles.scholar} data-track="profile-link" data-track-placement="home-mast" data-track-label="scholar" aria-label="Google Scholar"><Icon name="external" />Scholar</a>
         <CvLink placement="home-mast" mode="view" />
         <EmailLink placement="home-mast" variant="secondary" />
       </div>
@@ -186,14 +187,15 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
   .home-profiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ply-space-2); width: 100%; }
   .home-profiles .ply-button { width: 100%; justify-content: flex-start; }
   /* On a phone the portrait and its wall label hang side by side, the label at the photo's foot,
-     so the row is full and the text starts sooner. The buttons share the width: Publications on
-     top, the other two under it. */
+     so the row is full and the text starts sooner. The four buttons share the width, two by two. */
   @media (max-width: 39.99rem) {
     .home-about__figure { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: end; column-gap: var(--ply-space-4); }
     .home-about__portrait { width: 100%; }
-    .home-actions { display: grid; grid-template-columns: 1fr 1fr; }
-    .home-actions > :global(:first-child) { grid-column: 1 / -1; }
-    .home-actions { align-items: stretch; }
+  }
+  /* Below 64rem the four buttons do not fit one row beside the exhibit, so they pair up two by two
+     at a matched width, with no button alone on a row. */
+  @media (max-width: 63.99rem) {
+    .home-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; max-width: 26rem; }
     .home-actions > :global(.ply-button) { width: 100%; justify-content: center; }
   }
   /* From 40rem (a tablet, a phone on its side) the portrait stands beside the text, so it does not
