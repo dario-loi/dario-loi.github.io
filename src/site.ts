@@ -36,6 +36,7 @@ export const person = {
     wikidata: "https://www.wikidata.org/wiki/Q142164401",
     openalex: "https://openalex.org/A5119833556",
     arxiv: "https://arxiv.org/a/loi_d_1",
+    huggingface: "https://huggingface.co/Neervana",
     mentis: "https://mentis.info/team/dario-loi/",
   },
 };
