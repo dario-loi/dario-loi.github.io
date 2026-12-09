@@ -34,6 +34,8 @@ export const person = {
     semanticscholar: "https://www.semanticscholar.org/author/2381985459",
     scopus: "https://www.scopus.com/authid/detail.uri?authorId=60116072400",
     wikidata: "https://www.wikidata.org/wiki/Q142164401",
+    openalex: "https://openalex.org/A5119833556",
+    mentis: "https://mentis.info/team/dario-loi/",
   },
 };
 
