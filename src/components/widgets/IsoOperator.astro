@@ -206,6 +206,8 @@ const dirs = EDGES.flatMap(([u, v]) => [[u, v], [v, u]]);
     run.addEventListener("click", () => { ran = true; start(); });
     radios.forEach((r) => r.addEventListener("change", () => { ran = true; start(); }));
     still.addEventListener("change", () => { if (still.matches) jump(); });
+    // Paper gets the finished race: the timings and the speedup, whatever the screen was showing.
+    window.addEventListener("beforeprint", () => { ran = true; jump(); });
 
     // The signature motion: once, the first time the model is half in view.
     if (!still.matches) {
