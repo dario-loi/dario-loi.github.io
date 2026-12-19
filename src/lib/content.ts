@@ -31,10 +31,14 @@ export function entries<N extends Name>(name: N): Promise<CollectionEntry<N>[]> 
 }
 
 /** Settings for a ThemedImage in a Polytope Card's "figure" slot. A lead card's panel takes about
- *  half the row, and it is the first thing on its list page, so its cover loads first. */
-export const cardPicture = (lead = false) => ({
+ *  half the row, and it is the first thing on its list page, so its cover loads first. From 90rem
+ *  the page's container stops growing (81rem), so the cards stop growing with the viewport: fixed
+ *  widths there, slightly above what the grid renders (lead 702px, a card in a three-column grid
+ *  418px, a card in the papers page's tracks up to 687px), instead of a share of a 2560px screen.
+ *  `tracks` is the papers page, whose cards span one to two columns. */
+export const cardPicture = (lead = false, tracks = false) => ({
   widths: [360, 480, 640, 720, 840, 1024, 1200],
-  sizes: lead ? `(min-width: 64rem) 50vw, ${column()}` : `(min-width: 64rem) 30vw, ${column()}`,
+  sizes: `(min-width: 90rem) ${lead ? "45rem" : tracks ? "33rem" : "27rem"}, (min-width: 64rem) ${lead ? "50vw" : "30vw"}, ${column()}`,
   ...(lead ? { loading: "eager" as const, fetchpriority: "high" as const } : {}),
 });
 

@@ -37,7 +37,7 @@ const cardLinks = (p: (typeof pubs)[number]) => [...(pubRow(p).links ?? []), { l
       fold={12}
       links={cardLinks(p).map((l) => ({ ...l, attrs: { "data-track": "paper-link", "data-track-placement": `${placement}-card`, "data-track-label": `${p.id}:${l.label}` } }))}
     >
-      {p.data.cover && <ThemedImage slot="figure" {...cardPicture(p.id === lead)} src={p.data.cover} dark={p.data.coverDark} alt="" />}
+      {p.data.cover && <ThemedImage slot="figure" {...cardPicture(p.id === lead, true)} src={p.data.cover} dark={p.data.coverDark} alt="" />}
       {p.data.tldr && <Tex slot="summary" text={p.data.tldr} />}
     </Card>
   ))}
