@@ -1,12 +1,16 @@
 // RSS items for each collection, shared by the per-list feeds and the site-wide /rss.xml.
 import type { RSSFeedItem } from "@astrojs/rss";
-import { statSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { entries, pubVenue } from "./content";
 import { emphasis, plain } from "@dario-loi/polytope/astro/tex.ts";
 
 const html = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const local = (pdf?: string) => (pdf?.startsWith("/") ? join("public", pdf) : undefined);
+// A PDF path with no file behind it gives no enclosure; the feed still builds.
+const local = (pdf?: string) => {
+  const file = pdf?.startsWith("/") ? join("public", pdf) : undefined;
+  return file && existsSync(file) ? file : undefined;
+};
 
 /** Papers, with the venue, authors, and abstract, and the hosted PDF as the enclosure. */
 export async function publicationItems(site: URL): Promise<RSSFeedItem[]> {
@@ -30,7 +34,7 @@ export async function projectItems(): Promise<RSSFeedItem[]> {
   const projects = (await entries("projects")).filter((p) => !p.data.draft);
   return projects.map((p) => ({
     title: p.data.title,
-    description: p.data.context ? `${p.data.description} ${p.data.context}.` : p.data.description,
+    description: p.data.context ? `${p.data.description} ${p.data.context.replace(/[.\s]+$/, "")}.` : p.data.description,
     pubDate: p.data.date,
     link: `/projects/${p.id}/`,
     categories: p.data.tags,
