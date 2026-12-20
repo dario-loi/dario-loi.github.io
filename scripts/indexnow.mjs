@@ -16,7 +16,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const SITE = "https://dario-loi.github.io";
+const SITE = "https://darioloi.com";
 const DIST = "dist";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 

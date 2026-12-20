@@ -7,7 +7,7 @@ tags: ["C++", "OpenGL", "Graphics"]
 featured: true
 stars: 51
 links:
-  - { label: "Documentation", href: "https://dario-loi.github.io/staplegl/", icon: external }
+  - { label: "Documentation", href: "https://darioloi.com/staplegl/", icon: external }
   - { label: "Code", href: "https://github.com/dario-loi/staplegl", icon: code }
   - { label: "AUR package", href: "https://aur.archlinux.org/packages/staplegl-git", icon: download }
 cover: ./staplegl.webp

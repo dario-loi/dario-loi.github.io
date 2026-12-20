@@ -45,7 +45,7 @@ export const siteMeta = {
   title: "Dario Loi",
   description: `${person.name}, ${person.lede}`,
   repo: "https://github.com/dario-loi/dario-loi.github.io",
-  polytope: "https://dario-loi.github.io/polytope/",
+  polytope: "https://darioloi.com/polytope/",
 };
 
 // The CV PDF lives at public/<file>. Until it exists, CV buttons open the CV page instead of a
@@ -61,5 +61,5 @@ export const cv = {
 export const analytics = {
   websiteId: (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID as string | undefined) || "1158556e-ddfc-4ca8-8640-44e08ebca4ad",
   src: "https://cloud.umami.is/script.js",
-  domains: "dario-loi.github.io",
+  domains: "darioloi.com",
 };

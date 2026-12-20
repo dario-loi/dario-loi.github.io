@@ -1,7 +1,7 @@
-# dario-loi.github.io
+# darioloi.com
 
 Personal academic site of Dario Loi, built with [Astro](https://astro.build) and
-[Polytope](https://dario-loi.github.io/polytope/), and deployed to GitHub Pages.
+[Polytope](https://darioloi.com/polytope/), and deployed to GitHub Pages.
 
 ## Develop
 
@@ -150,7 +150,7 @@ advertise them in the head and the footer.
 so no consent banner. Do Not Track is not honored (`data-do-not-track="false"`): nothing is stored, so there is nothing to switch off. `data-performance="true"` records page-load timings (Core Web Vitals), shown under the Performance tab. The website id lives in `src/site.ts` (it is public;
 every page carries it). The repository variable `UMAMI_WEBSITE_ID` (Settings > Secrets and
 variables > Actions > Variables) overrides it at build time. The script runs only on
-`dario-loi.github.io`, never on localhost or previews.
+`darioloi.com`, never on localhost or previews.
 
 Custom events, each with `page`, `source` (the referrer: `direct`, a host name, or
 `internal:/path`), any `utm_*` parameters, and `placement` (where on the page the link sits):

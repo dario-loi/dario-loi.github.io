@@ -38,7 +38,7 @@ import { dirname, join } from "node:path";
 import { parse } from "yaml";
 
 const ENTRIES = "src/content/publications";
-const UA = "dario-loi.github.io paper check (+https://github.com/dario-loi/dario-loi.github.io)";
+const UA = "darioloi.com paper check (+https://github.com/dario-loi/dario-loi.github.io)";
 const GS = [
   "-q", "-dSAFER", "-dNOPAUSE", "-dBATCH", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.7", "-dPDFSETTINGS=/prepress",
   "-dDownsampleColorImages=false", "-dDownsampleGrayImages=false", "-dDownsampleMonoImages=false",

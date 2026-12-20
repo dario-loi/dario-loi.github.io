@@ -1,4 +1,4 @@
-// Personal site of Dario Loi. Static output for GitHub Pages at the root of dario-loi.github.io.
+// Personal site of Dario Loi. Static output for GitHub Pages, served at darioloi.com.
 // The /polytope/ path on the same host belongs to the Polytope docs (a separate project site),
 // so no page here may live under it.
 import { defineConfig } from "astro/config";
@@ -48,7 +48,7 @@ const sitemapImages = () => ({
 });
 
 export default defineConfig({
-  site: "https://dario-loi.github.io",
+  site: "https://darioloi.com",
   build: { inlineStylesheets: "always" },
   trailingSlash: "ignore",
   devToolbar: { enabled: false },

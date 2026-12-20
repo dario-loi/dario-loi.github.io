@@ -6,7 +6,7 @@ context: "Open source, Apache 2.0"
 tags: ["Design systems", "Astro", "CSS", "Python"]
 featured: true
 links:
-  - { label: "Documentation", href: "https://dario-loi.github.io/polytope/", icon: external }
+  - { label: "Documentation", href: "https://darioloi.com/polytope/", icon: external }
   - { label: "Code", href: "https://github.com/dario-loi/polytope", icon: code }
 cover: ./polytope.webp
 coverDark: ./polytope-dark.webp

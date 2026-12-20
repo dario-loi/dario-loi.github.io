@@ -171,7 +171,7 @@ Promise.all([document.fonts.load('400 100px "Ultra"'), document.fonts.load('400 
 
 /** The nameplate: top bar, the domain as a mast, a double rule, a dateline, a mustard strip. */
 const top = (c) => `<div class="abs bar" style="top:0;height:14px"></div>
-<p class="abs mast" data-fit="104" data-min="60">dario-loi.github.io</p>
+<p class="abs mast" data-fit="104" data-min="60">darioloi.com</p>
 <div class="abs bar" style="top:164px;height:9px"></div><div class="abs bar" style="top:179px;height:3px"></div>
 <p class="abs dateline"><span>${esc(c.section)}</span><span>Dario Loi</span></p>
 <div class="abs" style="left:0;right:0;top:273px;height:12px;background:#E9A81C"></div>`;
@@ -203,7 +203,7 @@ function titleCard(c) {
 }
 
 const entryFoot = (c) => `<p class="abs ftitle" data-fit="76" data-min="40">${esc(c.title)}<span class="stop">.</span></p>
-<p class="abs fmeta"><span>${esc(c.sub ?? "")}</span><span>dario-loi.github.io</span></p>`;
+<p class="abs fmeta"><span>${esc(c.sub ?? "")}</span><span>darioloi.com</span></p>`;
 
 /** A cover in the band: a full-bleed crop (img is already 1200x630) or a mounted picture. */
 function coverCard(c, img, mount) {
@@ -227,7 +227,7 @@ const tmp = mkdtempSync(join(tmpdir(), "og-"));
 const manifest = {};
 const log = [];
 
-const MAST_ALT = "Under a newspaper nameplate reading dario-loi.github.io, with double rules and a mustard strip,";
+const MAST_ALT = "Under a newspaper nameplate reading darioloi.com, with double rules and a mustard strip,";
 const STRIPE_ALT = "and colored stripes along the bottom";
 
 async function save(card, buf, ext, alt, aliases = []) {

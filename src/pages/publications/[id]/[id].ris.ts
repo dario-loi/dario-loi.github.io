@@ -7,4 +7,4 @@ import { risFile } from "../../../lib/cite";
 export const getStaticPaths = (async () => (await entries("publications")).map((pub) => ({ params: { id: pub.id }, props: { pub } }))) satisfies GetStaticPaths;
 
 export const GET: APIRoute = ({ props, site }) =>
-  new Response(risFile(props.pub, (site ?? new URL("https://dario-loi.github.io")).origin), { headers: { "Content-Type": "application/x-research-info-systems; charset=utf-8" } });
+  new Response(risFile(props.pub, (site ?? new URL("https://darioloi.com")).origin), { headers: { "Content-Type": "application/x-research-info-systems; charset=utf-8" } });
