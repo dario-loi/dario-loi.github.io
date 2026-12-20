@@ -39,6 +39,15 @@ const ROCCELLA = { place: "Roccella Ionica, Italy", lat: 38.32, lon: 16.4 };
 
 const all: CvEntry[] = [
   {
+    title: "Learning on Graphs Conference (LoG 2026)",
+    href: "https://logconference.org/",
+    org: "Northeastern University",
+    kind: "Conference",
+    ...BOSTON,
+    from: "2026-11",
+    text: "November 20-22, 2026.",
+  },
+  {
     title: "METACOG-26",
     href: "https://metacognition.syracuse.edu/metacog-26-symposium-on-artificial-metacognition/",
     papers: ["metacognitive-tta", "metacognitive-ad"],
@@ -46,14 +55,7 @@ const all: CvEntry[] = [
     kind: "Conference",
     ...ARLINGTON,
     from: "2026-11",
-    text: "Presented A Metacognitive Framework for Test-Time Adaptation. Top 3 paper out of 27.",
-  },
-  {
-    title: "Learning on Graphs Conference (LoG 2026)",
-    org: "Northeastern University",
-    kind: "Conference",
-    ...BOSTON,
-    from: "2026-11",
+    text: "Presented A Metacognitive Framework for Test-Time Adaptation (November 5-7, 2026). Top 3 paper out of 27.",
   },
   {
     title: "Ph.D. in Computer Engineering",
