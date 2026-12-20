@@ -57,7 +57,7 @@ A frozen CLIP, with no decoder and no further training, can produce recognizable
 
 CLIP inversion is a case of model inversion, i.e., treating a trained network as a fixed function and searching for the input that makes it respond in a chosen way. For CLIP, searching directly over pixels gives images with visible artifacts (Kazemi et al., 2024), and other decoder-free attempts avoid this only by training further or tuning CLIP itself. We leave CLIP alone and change what is being optimized.
 
-Because the model stays frozen, every image is a readout of one specific checkpoint. That keeps the system small. With 40 optimization steps, an image takes 7.8 seconds and 3.2 GB of peak memory on an 8 GB RTX 4060, a card on which the latent diffusion baseline in that comparison (LDM-KL-8) ran out of memory. That makes training-free text-to-image synthesis look practical on commodity hardware, although we measured only the models in that comparison.
+Keeping the model frozen keeps memory usage low. With 40 optimization steps, generating one image takes 7.8 seconds and 3.2 GB of peak memory on an 8 GB RTX 4060, where the latent diffusion baseline (LDM-KL-8) ran out of memory.
 
 ## Implicit neural representations as the search space
 
@@ -67,7 +67,7 @@ The remaining pieces address stability. Seeding the search from a blurred, weigh
 
 ## Benchmark results
 
-On 10,000 MS-COCO captions, our FID of 72.5 against 161.8 for Direct Ascent Synthesis puts decoder-free inversion in a different quality range from pixel-space methods, and the same holds for Inception Score (9.5 against 5.7). Diffusion models remain well ahead, with FIDs of 12.2 and 23.3. They train up to 6,000 million parameters to reach them. For us the comparison is therefore among methods that keep CLIP frozen.
+On 10,000 MS-COCO captions, our FID of 72.5 (vs. 161.8 for Direct Ascent Synthesis) and Inception Score of 9.5 (vs. 5.7) put decoder-free inversion well ahead of pixel-space methods. Diffusion models remain ahead overall (FIDs of 12.2 and 23.3), but they train up to 6 billion parameters, so the relevant comparison is among methods that keep CLIP frozen.
 
 The CLIPSIM column shows a different pattern. CLIPInvert has the highest CLIPSIM (61.4) but an FID of 140.1, so it matches the embedding the optimizer was fitting without producing convincing images. The same pattern appears in our ablations, where dropping the Procrustes step or the blending loss raises CLIPSIM and produces cluttered scenes. Of the components we ablated, the frequency schedule costs the most when removed.
 
@@ -77,11 +77,11 @@ The CLIPSIM column shows a different pattern. CLIPInvert has the highest CLIPSIM
 
 A decoder-free generator doubles as an interpretability tool. If CLIP is the only model in the loop, the picture that comes out reflects what CLIP's embedding encodes about the prompt. We used this on negations such as "this is not a photo of a dog" and on out-of-distribution prompts such as "an abstract and unrecognizable object", to see which visual cues are discriminative for CLIP and which become unstable outside its training distribution.
 
-Stress-testing multimodal systems is a natural use. Many pipelines are built on CLIP, so its errors and biases appear in them too. Rendering an embedding makes a failure visible before it is buried inside a larger system. The same property comes with a caution. Our generator inherits CLIP's societal biases and potential for misuse. In preliminary experiments with Safe-CLIP (Poppi et al., 2024), harmful content was blocked.
+Stress-testing multimodal systems is a natural use: rendering an embedding reveals CLIP's errors and biases before they propagate into downstream pipelines. Because it relies directly on CLIP, the generator also inherits its biases and potential for misuse. In preliminary tests with Safe-CLIP (Poppi et al., 2024), harmful content was blocked.
 
 ## Editing, reconstruction and style transfer
 
-The same pipeline runs without task-specific training on three further jobs. Reconstruction recovers an image from its CLIP embedding and gives a controlled test, because the ground truth is known. Prompt-driven editing starts from an INR fitted to a photo, so "snow" or "storm" adds weather while the geometry of a road or a city stays put, without any mask. For style transfer, the reference painting is passed only through the frozen CLIP encoder, and a content loss keeps the result tied to the photo. We read this as evidence that CLIP's embedding separates style from content. The same method performs neural style transfer with CLIP, using the frozen encoder and no trained stylization network.
+The same pipeline runs without task-specific training on three more tasks. Reconstruction recovers an image from its CLIP embedding and provides a controlled test with known ground truth. Prompt-driven editing starts from an INR fitted to a photo, adding weather like "snow" or "storm" while keeping the scene's geometry intact without a mask. For style transfer, the reference painting passes only through the frozen CLIP encoder while a content loss keeps the output tied to the photo, suggesting that CLIP's embedding separates style from content.
 
 ## Where it goes next
 

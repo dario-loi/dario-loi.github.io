@@ -128,11 +128,11 @@ Participants chose one of two tracks. Track 1 covered GNNs, i.e., message passin
 
 <TdlSubmissions2026 alt="Bars of submissions per domain. Track 1: 37 graph. Track 2: 10 simplicial, 6 cellular, 7 hypergraph, 8 combinatorial." />
 
-The field was 34 teams and 45 registered participants. The split between tracks was close to even (see the chart). A panel of TopoBench maintainers and collaborators decided the awards by Condorcet vote on four criteria: correctness, code quality, benchmarking on the GraphUniverse datasets, and documentation and tests. Submissions were judged on care and reusability, so TopoBench gains models that others can build on.
+Thirty-four teams (45 registered participants) split almost evenly between the two tracks (see the chart). A panel of TopoBench maintainers and collaborators decided the awards by Condorcet vote on four criteria: correctness, code quality, benchmarking on GraphUniverse, and documentation and tests.
 
 ## Synthetic graphs from GraphUniverse
 
-Real benchmarks bundle many properties at once, so when a model wins it is hard to say why. GraphUniverse is a framework for sampling synthetic graphs. The organizers used it to vary three properties independently: homophily (how often neighbors share a label), average degree, and how heavy-tailed the degree distribution is. Each GraphUniverse dataset is therefore a small controlled experiment. Every model gets the same grid of graphs, whatever its domain. Concretely, homophily takes three levels, average degree two, and the degree-distribution exponent two, which gives 12 configurations with three training seeds each.
+Real benchmarks bundle many properties at once, so when a model wins it is hard to say why. GraphUniverse is a framework for sampling synthetic graphs. The organizers used it to vary three properties independently: homophily (how often neighbors share a label), average degree, and how heavy-tailed the degree distribution is. Each GraphUniverse dataset is therefore a small controlled experiment. Every model gets the same grid of graphs, whatever its domain. The grid uses three levels of homophily, two average degrees, and two degree-distribution exponents, producing 12 configurations with three training seeds each.
 
 <GraphUniverseRanges alt="Two panels. Left panel: six boxes in the plane of homophily and average degree, at homophily 0 to 0.1, 0.4 to 0.6, and 0.9 to 1, and average degree 1 to 2.5 and 4 to 5. Right panel: on log-log axes, the degree distribution P(k) over P(1) equal to k to the power minus gamma for k from 1 to 20, as a band for gamma from 1.5 to 2 (heavy-tailed) and a much steeper band for gamma from 4 to 5 (homogeneous)." />
 

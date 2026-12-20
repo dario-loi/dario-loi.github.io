@@ -101,7 +101,7 @@ const all: CvEntry[] = [
     ...PISA,
     from: "2025-12",
     to: "2026-06",
-    text: "Prototyped an agentic LLM for Simulink-style power plant control, scaling its reliable output from 5 to 100+ blocks. Used vLLM, LangChain, and LangGraph to orchestrate the agentic pipeline with structured outputs and a custom DSL that keeps outputs correct and valid.",
+    text: "Prototyped an LLM agent for Simulink-style control diagrams, scaling reliable output from 5 to 100+ blocks. Built the pipeline in vLLM, LangChain, and LangGraph using structured outputs and a custom DSL.",
   },
   {
     title: "Python instructor",

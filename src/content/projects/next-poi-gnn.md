@@ -11,6 +11,4 @@ links:
   - { label: "Report", href: "https://github.com/dario-loi/foursquare/blob/master/report/report.pdf", icon: paper }
 ---
 
-This M.S. project is a transformer-based hierarchical graph neural network that predicts the next point of interest a user will visit. It is trained and tested on check-in sequences from the New York Foursquare dataset. The code is written in PyTorch Lightning.
-
-It improves on prior methods by 2.3% top-1 and 13.7% top-20 accuracy. The repository holds the end-to-end training and evaluation code and the written report.
+Built for my M.S. at Sapienza, this PyTorch Lightning project trains a transformer-based hierarchical graph neural network to predict a user's next point of interest from Foursquare check-in sequences. It beats the original paper by 2.3% top-1 and 13.7% top-20 accuracy. The repository includes end-to-end training and evaluation code alongside the written report.

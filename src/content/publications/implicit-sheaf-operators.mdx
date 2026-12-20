@@ -53,7 +53,7 @@ In a GCN the propagation matrix is fixed by the graph, so it is built once. In a
 
 ## A faster way to compute Neural Sheaf Diffusion and sheaf convolution
 
-Implicit Sheaf Operators (ISOs) are a faster way to compute Neural Sheaf Diffusion. They apply equally to the sheaf convolution we introduce below. They are matrix-free: instead of materializing the sheaf Laplacian, an ISO evaluates its action node by node from the restriction maps, using two batched matrix multiplications per edge and a scatter-add. This is ordinary gather-scatter message passing. The result equals multiplying by the explicit Laplacian. The model's expressiveness is unchanged. What differs is how the operator is applied. The paper works one case end to end: three agents on a path, each holding a 2-dimensional measurement, reaching consensus through a local update at the middle node. Distributed coordination over cellular sheaves (Hanks et al., 2025) is a natural fit for this local formulation, although we did not test it.
+Implicit Sheaf Operators (ISOs) compute Neural Sheaf Diffusion and the sheaf convolution introduced below without materializing the sheaf Laplacian. Instead, an ISO evaluates its action node by node from the restriction maps using two batched matrix multiplications per edge and a scatter-add. That is standard gather-scatter message passing: the output matches multiplying by the explicit Laplacian, and the model's expressiveness stays the same. The paper works through a three-agent path example where each node holds a 2-dimensional measurement and updates locally toward consensus, a pattern that fits distributed coordination over cellular sheaves (Hanks et al., 2025).
 
 ## Comparison with connection Laplacians and other sheaf neural networks
 
@@ -61,7 +61,7 @@ Every sheaf variant we know of in this line needs the same explicit block matrix
 
 ## Speed and memory
 
-On random graphs with 1,000 nodes, the best forward-pass speedup against an optimized explicit baseline is 4.87 times (37.78 ms down to 7.76 ms), and peak GPU memory falls up to 3.92 times (1816 MB to 463 MB). The two gains peak in different places. For general and bundle maps, time savings are largest for small stalks (the plot below), whereas memory savings grow with the stalk dimension and reach their maximum at *d* = 8. In practice, richer stalks, which give a sheaf its modeling power, become cheaper to afford. The gains are greatest in inductive workloads, since a transductive model pays the assembly cost only once.
+On random graphs with 1,000 nodes, the best forward-pass speedup against an optimized explicit baseline is 4.87 times (37.78 ms down to 7.76 ms), and peak GPU memory falls up to 3.92 times (1816 MB to 463 MB). The two gains peak in different places. For general and bundle maps, time savings are largest for small stalks (the plot below), whereas memory savings grow with the stalk dimension and reach their maximum at *d* = 8. In practice, larger stalk dimensions become much cheaper to run. The biggest speedups appear in inductive workloads, since transductive models pay the matrix-assembly cost only once.
 
 <SheafSpeedup alt="Line chart of forward-time speedup against stalk dimension d of 2, 4 and 8, from the Sheaf Diffusion block of Table 2. Diagonal maps: 1.38, 1.34, 1.31. Bundle maps: 2.11, 1.74, 1.73. General maps: 4.87, 2.94, 1.71." />
 
