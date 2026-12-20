@@ -98,6 +98,7 @@ const all: CvEntry[] = [
   },
   {
     title: "Research intern",
+    href: "https://www.evidence.eu.com/",
     org: "Evidence Srl",
     kind: "Experience",
     ...PISA,
@@ -107,6 +108,7 @@ const all: CvEntry[] = [
   },
   {
     title: "Python instructor",
+    href: "https://www.mondodigitale.org/",
     org: "Fondazione Mondo Digitale",
     kind: "Experience",
     ...ROME,
@@ -123,15 +125,16 @@ const all: CvEntry[] = [
     from: "2025-09",
   },
   {
-    title: "Summer school, Representation Learning and Generative AI",
+    title: "Oxford Machine Learning Summer School (OxML)",
     href: "https://www.oxfordml.school/",
-    org: "Oxford Machine Learning Summer School (OxML)",
+    org: "Summer school, Representation Learning and Generative AI",
     kind: "Education",
     ...OXFORD,
     from: "2025-08",
   },
   {
     title: "Summer camp, Information Technology",
+    href: "https://en.xjtu.edu.cn/",
     org: "Xi'an Jiaotong University",
     kind: "Education",
     ...XIAN,
@@ -169,6 +172,7 @@ const all: CvEntry[] = [
   },
   {
     title: "Computer vision software engineer",
+    href: "https://www.sasa-aerospace.it/",
     org: "Sapienza Flight Team",
     kind: "Experience",
     ...ROME,

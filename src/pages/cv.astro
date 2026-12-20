@@ -20,7 +20,7 @@ const paperLink = (id: string) => {
   return p && { href: `/publications/${p.id}/`, label: p.data.title.split(": ")[0], id: p.id };
 };
 const siteLabel = (e: (typeof cvEntries)[number]) =>
-  e.kind === "Conference" ? "Conference site" : e.kind === "Education" && /^(Ph\.D\.|M\.S\.|B\.S\.)/.test(e.title) ? "Program page" : "Event page";
+  e.kind === "Conference" ? "Conference site" : e.kind === "Experience" ? "Organization site" : e.kind === "Education" && /^(Ph\.D\.|M\.S\.|B\.S\.)/.test(e.title) ? "Program page" : "Event page";
 ---
 <Base kind="CV" title="CV" description={`Curriculum vitae of ${person.name}, ${person.role} at ${person.affiliation}, with education, research, and a map of where each happened.`} current="CV" profile crumbs={[{ name: person.name, href: "/" }, { name: "CV", href: "/cv/" }]}>
   <div class="ply-container cv-atlas">
@@ -39,7 +39,7 @@ const siteLabel = (e: (typeof cvEntries)[number]) =>
           {(e.papers?.length || e.href) && (
             <ul class="ply-pub__links cv-links" role="list">
               {(e.papers ?? []).map(paperLink).filter((l) => l !== undefined).map((l) => <li><a href={l.href} data-track="open-publication" data-track-placement="cv" data-track-label={l.id}>{l.label}</a></li>)}
-              {e.href && <li><a href={e.href} data-track="outbound" data-track-placement={e.kind === "Conference" ? "cv-conference" : "cv-program"} data-track-label={hostOf(e.href)}>{siteLabel(e)}</a></li>}
+              {e.href && <li><a href={e.href} data-track="outbound" data-track-placement={e.kind === "Conference" ? "cv-conference" : e.kind === "Experience" ? "cv-organization" : "cv-program"} data-track-label={hostOf(e.href)}>{siteLabel(e)}</a></li>}
             </ul>
           )}
         </AtlasStop>
