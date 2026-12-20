@@ -33,11 +33,17 @@ const crawlers = [
   "CCBot",
 ];
 
+// Content Signals (contentsignals.org): every use allowed, in machine-readable form. Search,
+// answers that quote and cite the pages, and model training. The line sits in every record, since
+// a crawler reads only the record that names it.
+const signal = "Content-Signal: search=yes, ai-input=yes, ai-train=yes";
+
 export const GET: APIRoute = ({ site }) =>
   new Response(
     [
-      ...crawlers.flatMap((agent) => [`User-agent: ${agent}`, "Allow: /", ""]),
+      ...crawlers.flatMap((agent) => [`User-agent: ${agent}`, signal, "Allow: /", ""]),
       "User-agent: *",
+      signal,
       "Allow: /",
       "",
       `Sitemap: ${new URL("/sitemap-index.xml", site).href}`,
