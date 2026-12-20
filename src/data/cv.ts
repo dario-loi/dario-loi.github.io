@@ -49,6 +49,13 @@ const all: CvEntry[] = [
     text: "Presented A Metacognitive Framework for Test-Time Adaptation. Top 3 paper out of 27.",
   },
   {
+    title: "Learning on Graphs Conference (LoG 2026)",
+    org: "Northeastern University",
+    kind: "Conference",
+    ...BOSTON,
+    from: "2026-11",
+  },
+  {
     title: "Ph.D. in Computer Engineering",
     href: "https://ece.northeastern.edu/academics/graduate-studies/phd-cmpe/",
     org: "Northeastern University",
@@ -56,6 +63,7 @@ const all: CvEntry[] = [
     ...BOSTON,
     from: "2026-09",
     to: "now",
+    text: "Research on sheaf neural networks, with work on graph and simplicial learning.",
   },
   {
     title: "Topological Deep Learning Challenge 2026",
@@ -96,6 +104,15 @@ const all: CvEntry[] = [
     text: "Prototyped an agentic LLM for Simulink-style power plant control, scaling its reliable output from 5 to 100+ blocks. Used vLLM, LangChain, and LangGraph to orchestrate the agentic pipeline with structured outputs and a custom DSL that keeps outputs correct and valid.",
   },
   {
+    title: "Python instructor",
+    org: "Fondazione Mondo Digitale",
+    kind: "Experience",
+    ...ROME,
+    from: "2025-09",
+    to: "2025-12",
+    text: "Taught all 80 in-person hours of a free 160-hour Python course for 20+ participants in Tor Bella Monaca, guiding students through a final project and certificate.",
+  },
+  {
     title: "ROCKIN' AI 2.0",
     href: "https://sites.google.com/view/rockinai2025",
     org: "Roccella Conference on Inference and AI",
@@ -121,13 +138,23 @@ const all: CvEntry[] = [
     text: "One of 10 students selected across Sapienza's Faculty of Information Engineering, Informatics, and Statistics.",
   },
   {
+    title: "Research assistant, AutoBench",
+    papers: ["autobench"],
+    org: "DIAG, Sapienza University of Rome, with eZecute S.R.L.",
+    kind: "Experience",
+    ...ROME,
+    from: "2025-07",
+    to: "2025-10",
+    text: "Ranked LLMs using PageRank and Rank Centrality over mutual peer evaluations across 12 open models. Designed the experiments and wrote the paper, reaching a 0.78 Spearman correlation with MMLU-Pro.",
+  },
+  {
     title: "Honors Program, M.S.",
     org: "Sapienza University of Rome",
     kind: "Experience",
     ...ROME,
     from: "2025-01",
     to: "2025-10",
-    text: "Honors Program research with Prof. Iacopo Masi.",
+    text: "Researched text-to-image generation from a frozen CLIP model without a decoder or fine-tuning at OmnAI Lab with Prof. Iacopo Masi.",
   },
   {
     title: "Teaching assistant, Computer Architecture I and II",
@@ -136,7 +163,7 @@ const all: CvEntry[] = [
     ...ROME,
     from: "2024-05",
     to: "2024-09",
-    text: "Taught both courses in the B.S. in Computer Science. Topics were logic gates and circuits, multiplexers and registers, counters, RISC-V programming, pipeline and cache behavior, and the design of custom instructions. Ran exams, homework, practice sessions, and one-on-one sessions with students.",
+    text: "Led labs on logic gates, registers, counters, RISC-V, pipelines, caches, and custom instructions for 30-40 students. Graded exams and homework, ran review sessions, and held one-on-one office hours.",
   },
   {
     title: "Computer vision software engineer",
@@ -145,7 +172,7 @@ const all: CvEntry[] = [
     ...ROME,
     from: "2023-10",
     to: "2024-06",
-    text: "Built real-time YOLOv8 computer vision models that detect payload drop sites from a drone in flight, for the student team's entry in the SUAS 2024 unmanned aircraft competition in the United States.",
+    text: "Built a real-time YOLOv8 pipeline to detect payload drop sites from a drone in flight for SUAS 2024, delivering the team's first successful in-flight target detection.",
   },
   {
     title: "M.S. in Computer Science",
@@ -155,7 +182,7 @@ const all: CvEntry[] = [
     ...ROME,
     from: "2023-09",
     to: "2025-10",
-    text: "GPA 29.8/30 (3.98/4.0), 110/110 cum laude.",
+    text: "GPA 29.8/30 (3.98/4.0), 110/110 cum laude. Thesis: hiding target nodes from overlapping community detection with deep reinforcement learning.",
   },
   {
     title: "Honors Program, B.S.",
@@ -164,7 +191,7 @@ const all: CvEntry[] = [
     ...ROME,
     from: "2022-03",
     to: "2023-07",
-    text: "One of eight students selected for Sapienza's honors program (Percorso d'Eccellenza). Worked on AI methods for motion video enhancement, supervised by Prof. Danilo Avola.",
+    text: "One of seven students selected for Sapienza's honors program (Percorso d'Eccellenza). Researched motion video super-resolution with Prof. Danilo Avola, replacing optical flow with SIFT-based homographic alignment to run faster on CPU and edge hardware.",
   },
   {
     title: "B.S. in Applied Computer Science and Artificial Intelligence",
@@ -181,15 +208,17 @@ const all: CvEntry[] = [
 export const awards: Award[] = [
   { text: "First of 37 in the graph neural network track and Excellent portfolio honorable mention, Topological Deep Learning Challenge", year: "2026" },
   { text: "Top 3 of 27 papers, AAAI Fall Symposium on Artificial Metacognition (METACOG-26)", year: "2026" },
-  { text: "Honors Program, Sapienza University of Rome: B.S. (one of eight selected) and M.S.", year: "2022 to 2025" },
+  { text: "One of 10 students selected across Sapienza's I3S faculty, Xi'an Jiaotong University summer camp", year: "2025" },
+  { text: "Honors Program, Sapienza University of Rome: B.S. (one of seven selected) and M.S.", year: "2022 to 2025" },
 ];
 
 /** Venues he reviews for; no years are recorded. */
-export const reviewing: string[] = ["ICLR", "TMLR", "KDD", "ECML-PKDD", "WWW", "INFOCOM", "MILCOM", "AAAI", "CIKM", "TKDD"];
+export const reviewing: string[] = ["ICLR", "TMLR", "KDD", "ECML-PKDD", "WWW", "INFOCOM", "MILCOM", "ICASSP", "AAAI", "CIKM", "TKDD"];
 
 export const service: { reviewer: string[]; roles: ServiceRole[] } = {
   reviewer: reviewing,
   roles: [
+    { role: "Thesis supervision, anomaly detection research (Galiazzo et al., METACOG-26)", org: "Northeastern University", years: "2026" },
     { role: "Department student representative", org: "Computer Science Department, Sapienza University of Rome", years: "2020 to 2023" },
     { role: "Faculty student representative", org: "Sapienza University of Rome", years: "2022 to 2025" },
   ],
