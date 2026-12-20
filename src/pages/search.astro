@@ -13,7 +13,7 @@ import { person } from "../site";
 
 const topics = await topicLinks();
 ---
-<Base title="Search" barSearch={false} description={`Search the papers, projects, and CV of ${person.name}.`} noindex crumbs={[{ name: person.name, href: "/" }, { name: "Search", href: "/search/" }]}>
+<Base title="Search papers, projects, and CV" barSearch={false} description={`Search the papers, projects, and CV on the site of ${person.name} by keyword, or follow a link to a research topic and its papers.`} noindex crumbs={[{ name: person.name, href: "/" }, { name: "Search", href: "/search/" }]}>
   <meta slot="head" name="referrer" content="origin" />
   <noscript slot="head"><style is:inline>.search-page .search-page__app { display: none !important; }</style></noscript>
   <script slot="head" is:inline>if (/[?&]q=[^&]/.test(location.search)) document.documentElement.dataset.searchPending = "";</script>

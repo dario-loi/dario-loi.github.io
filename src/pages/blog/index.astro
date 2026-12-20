@@ -15,7 +15,7 @@ const posts = await entries("blog");
 const n = posts.length;
 const description = `Writing by ${person.name}, a Ph.D. student at Northeastern University, on machine learning research and software engineering.`;
 ---
-<Base kind="Pages" title="Blog" description={description} current="Blog" noindex={n === 0} schema={n > 0 ? [postsPage(posts, description)] : []} crumbs={[{ name: person.name, href: "/" }, { name: "Blog", href: "/blog/" }]}>
+<Base kind="Pages" title="Blog: machine learning and software engineering" description={description} current="Blog" noindex={n === 0} schema={n > 0 ? [postsPage(posts, description)] : []} crumbs={[{ name: person.name, href: "/" }, { name: "Blog", href: "/blog/" }]}>
   <Mast title="Blog" lede="Notes on research and engineering." compact wideLede rule dense />
   <div class="ply-container posts">
     {n === 0 ? (

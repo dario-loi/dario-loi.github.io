@@ -23,12 +23,16 @@ interface Props { topic: Topic; pubs: Awaited<ReturnType<typeof entries<"publica
 const { topic, pubs, others } = Astro.props;
 const n = pubs.length;
 const path = topicPath(topic);
-const description = `${n === 1 ? "A paper" : "Papers"} by ${person.name} on ${topic.name.toLowerCase().replace("llm", "LLM")}: ${topic.description.charAt(0).toLowerCase()}${topic.description.slice(1)}`;
+const describe = (who: string) => `${n === 1 ? "A paper" : "Papers"} by ${who} on ${topic.name.toLowerCase().replace("llm", "LLM")}: ${topic.description.charAt(0).toLowerCase()}${topic.description.slice(1)}`;
+// Prefer the longest byline that fits in 160 characters; a longer description is cut at its last comma.
+const options = [`${person.name}, ${person.role} at ${person.affiliation},`, `${person.name}, a Ph.D. student at ${person.affiliation},`, person.name].map(describe);
+const fitted = options.find((d) => d.length <= 160) ?? options[2];
+const description = fitted.length <= 160 ? fitted : `${fitted.slice(0, 160).replace(/, [^,]*$/, "")}.`;
 ---
 <Base
   kind="Topics"
   title={`${topic.name}: publications`}
-  description={description.length > 160 ? `${description.slice(0, 157)}...` : description}
+  description={description}
   current="Publications"
   schema={[topicPage(path, `${topic.name}: publications by ${person.name}`, description, pubs)]}
   math={hasMath(...pubs.map((p) => p.data.tldr))}

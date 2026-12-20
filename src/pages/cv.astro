@@ -22,7 +22,7 @@ const paperLink = (id: string) => {
 const siteLabel = (e: (typeof cvEntries)[number]) =>
   e.kind === "Conference" ? "Conference site" : e.kind === "Experience" ? "Organization site" : e.kind === "Education" && /^(Ph\.D\.|M\.S\.|B\.S\.)/.test(e.title) ? "Program page" : "Event page";
 ---
-<Base kind="CV" title="CV" description={`Curriculum vitae of ${person.name}, ${person.role} at ${person.affiliation}, with education, research, and a map of where each happened.`} current="CV" profile crumbs={[{ name: person.name, href: "/" }, { name: "CV", href: "/cv/" }]}>
+<Base kind="CV" title="Curriculum vitae with education and research" description={`Curriculum vitae of ${person.name}, ${person.role} at ${person.affiliation}, with education, research, and a map of where each happened.`} current="CV" profile crumbs={[{ name: person.name, href: "/" }, { name: "CV", href: "/cv/" }]}>
   <div class="ply-container cv-atlas">
     <Atlas label="Where the work has taken me" quiet>
       <Fragment slot="head">

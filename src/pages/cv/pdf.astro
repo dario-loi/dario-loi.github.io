@@ -10,7 +10,7 @@ import { cv, person } from "../../site";
 
 const target = cv.pdf ?? cv.page;
 ---
-<Base title="CV (PDF)" description={`Curriculum vitae of ${person.name}, as a PDF.`} current="CV" noindex>
+<Base title="Curriculum vitae (PDF)" description={`Curriculum vitae of ${person.name}, ${person.role} at ${person.affiliation}, as a PDF file.`} current="CV" noindex>
   <div class="ply-container cv-pdf">
     <Empty title="Opening the CV" body="The button below opens the PDF.">
       <div class="ply-cluster" style="justify-content: center">

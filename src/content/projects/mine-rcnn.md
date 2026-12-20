@@ -1,6 +1,6 @@
 ---
 title: "Mine-RCNN"
-description: "A PyTorch reimplementation of Faster R-CNN, trained to detect entities in the sandbox game Minecraft."
+description: "A PyTorch reimplementation of Faster R-CNN that detects entities in Minecraft, written for a deep learning course at Sapienza University of Rome."
 date: 2022-05-14
 context: "Course project, Deep Learning, Sapienza University of Rome"
 tags: ["Object detection", "PyTorch"]

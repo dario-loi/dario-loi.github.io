@@ -8,12 +8,12 @@ import { person } from "../../../site";
 
 const pubs = await entries("publications");
 const rows = topics.map((topic) => ({ topic, pubs: pubs.filter((p) => p.data.topics.includes(topic.name)) })).filter((r) => r.pubs.length > 0);
-const description = `Publications by ${person.name} grouped by research topic, including ${rows.slice(0, 6).map((r) => r.topic.name.toLowerCase().replace("llm", "LLM")).join(", ")}.`;
+const description = `Publications by ${person.name} grouped by research topic, including ${rows.slice(0, 3).map((r) => r.topic.name.toLowerCase().replace("llm", "LLM")).join(", ")}, and ${rows[3].topic.name.toLowerCase()}.`;
 ---
 <Base
   kind="Topics"
-  title="Research topics"
-  description={description.length > 160 ? `${description.slice(0, 157)}...` : description}
+  title="Research topics and their papers"
+  description={description}
   current="Publications"
   schema={[topicPage("/publications/topics/", `Research topics of ${person.name}`, description, pubs)]}
   crumbs={[{ name: person.name, href: "/" }, { name: "Publications", href: "/publications/" }, { name: "Topics", href: "/publications/topics/" }]}
