@@ -48,7 +48,7 @@ const refs: Reference[] = referencesOf(pub.id).map((r) => {
 });
 // Previews show the card's crop of the paper's figure, else the key figure itself.
 const og = d.cover ? await preview(d.cover, d.coverAlt) : await preview(d.figure, d.figureAlt);
-// The page's 1200x630 share card (scripts/og.mjs), when it has one: structured data names the
+// The page's 1200x1200 share card (scripts/og.mjs), when it has one: structured data names the
 // same picture the link previews show.
 const shareCard = (ogCards as Record<string, { src: string }>)[`/publications/${pub.id}/`]?.src;
 // The page changes after the paper comes out (a post under the abstract, a newer PDF); until it

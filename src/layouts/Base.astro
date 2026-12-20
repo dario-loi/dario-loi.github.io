@@ -84,9 +84,9 @@ const tabs = [
 const isHome = Astro.url.pathname === "/";
 const records = [...(profile ? [personNode()] : []), websiteNode(), ...(isHome ? [profilePageNode()] : []), ...schema];
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-// A page with a share card (scripts/og.mjs, src/data/og.json) uses it: every card is 1200x630.
-const card = (ogCards as Record<string, { src: string; type: string; alt: string }>)[Astro.url.pathname];
-const shareImage = card ? { src: card.src, width: 1200, height: 630 } : (image ?? { src: "/og.png", width: 1200, height: 630 });
+// A page with a share card (scripts/og.mjs, src/data/og.json) uses it: every card is a 1200x1200 square whose middle 1200x630 strip carries the message.
+const card = (ogCards as Record<string, { src: string; type: string; width: number; height: number; alt: string }>)[Astro.url.pathname];
+const shareImage = card ? { src: card.src, width: card.width, height: card.height } : (image ?? { src: "/og.png", width: 1200, height: 1200 });
 const shareType = card?.type ?? (typeof shareImage === "object" && shareImage.src.endsWith(".jpg") ? "image/jpeg" : "image/png");
 const shareAlt = imageAlt ?? card?.alt ?? `${person.name}, ${person.lede}`;
 const year = new Date().getFullYear();

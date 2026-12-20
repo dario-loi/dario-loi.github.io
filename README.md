@@ -108,13 +108,17 @@ changes. It does not commit anything.
 
 ## Share cards
 
-Every page shares a 1200x630 image (Open Graph and Twitter). `npm run og` renders them into
-`public/og/` with headless Chromium and writes `src/data/og.json`, which `Base.astro` reads by
-path; the home page keeps `public/og.png`. Pages with no picture (CV, lists, topics, privacy)
-get a title card: an Ultra headline with the tomato full stop beside a complex seeded from the
-page path. A paper or project with a cover uses it, cropped to 1200x630 when the cover is at
-least 1200px wide, and composed at native size under the title when it is smaller, so nothing
-is stretched. An entry with no cover gets a title card; drafts get none. Run `npm run og`
+Every page shares a 1200x1200 image (Open Graph and Twitter). `npm run og` renders them into
+`public/og/` (the home card is `public/og.png`) with headless Chromium and writes
+`src/data/og.json`, which `Base.astro` reads by path along with each card's size. The middle
+1200x630 strip (y = 285 to 915) holds the whole message, because X, LinkedIn, and Facebook
+center-crop to about 1.91:1. The bands above and below complete the square for Google, Slack,
+and chat apps: a nameplate on top and Atari stripes at the bottom. Pages with no picture (home,
+CV, lists, topics, privacy) get a title card: an Ultra headline with the tomato full stop beside
+a complex seeded from the page path, over a row of section names. A paper or project with a
+cover shows it in the strip, cropped to 1200x630 when the cover is at least 1200px wide, and
+hung at native size on a gallery wall when it is smaller, so nothing is stretched. The title
+and venue sit below. An entry with no cover gets a title card; drafts get none. Run `npm run og`
 after adding or retitling a page, entry, topic, or cover, and commit the output. `CHROMIUM`
 names the browser binary if it is not `chromium`. Set a crop's focal point in `FOCUS` in
 `scripts/og.mjs`.
