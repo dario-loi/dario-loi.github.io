@@ -1,0 +1,118 @@
+---
+title: "StapleGL"
+description: "A self-contained, header-only OpenGL wrapper in modern C++20 that turns buffers, shaders, textures, and framebuffers into C++ objects."
+date: 2023-04-24
+context: "Open source, MIT"
+tags: ["C++", "OpenGL", "Graphics"]
+featured: true
+stars: 51
+links:
+  - { label: "Documentation", href: "https://darioloi.com/staplegl/", icon: external }
+  - { label: "Code", href: "https://github.com/dario-loi/staplegl", icon: code }
+  - { label: "AUR package", href: "https://aur.archlinux.org/packages/staplegl-git", icon: download }
+cover: ./staplegl.webp
+coverAlt: "The Utah teapot rendered with StapleGL and a bloom effect, glowing over water at dusk."
+---
+
+import Sidenote from "@dario-loi/polytope/astro/Sidenote.astro";
+import Logo from "@dario-loi/polytope/astro/Logo.astro";
+import { Picture } from "astro:assets";
+import Figure from "@dario-loi/polytope/astro/Figure.astro";
+import { column, pictureFormats, widthsFor } from "@dario-loi/polytope/astro/images.ts";
+import redbook from "./staplegl-redbook.webp";
+import rectangle from "./staplegl-rectangle.webp";
+import nbodyWebm from "./staplegl-nbody.webm?url";
+import nbodyMp4 from "./staplegl-nbody.mp4?url";
+import nbodyPoster from "./staplegl-nbody-poster.webp";
+
+StapleGL is a thin wrapper around OpenGL 3.3 and later that turns OpenGL objects into C++ objects with move semantics, lifetime management, and STL algorithms compatibility. It is designed as a header-only library, so it can be dropped into any project, working with any function loader and any windowing library. StapleGL provides the user with all of the commodities of modern C++, reducing the boilerplate code needed to use OpenGL.
+
+
+It covers vertex, index, and uniform buffers, vertex arrays, textures, render buffers, framebuffers, and shader programs. On top of those it adds automatic shader parsing and compilation, an instanced vertex buffer for batch rendering, a simple interface for uploading uniforms, and STL algorithms over buffer contents. It began as a fork of Christian Panov's <a href="https://github.com/ChristianPanov/glcore">GLCore</a>.
+
+## The Background
+
+During my Bachelors Degree, before specializing in Machine Learning, I initially wanted to go into the field of Computer Graphics, a dream that was shattered by the only Computer Graphics professor going into retirement during my final year, when I was supposed to start my B.S. thesis, but that's a topic for another day...
+
+Of course, I did what every Computer Graphics student does: think that I'll be building a full game engine as my first project, during my *"free time"*<Sidenote n={1}>Anyone attending 2nd year of an Undergraduate program in Italy will know what I mean by *"free time"*.</Sidenote>. 
+So of course, I went and bought the <b><a href="http://www.opengl-redbook.com/">Red Book</a></b>:
+<Figure column>
+  <Picture {...pictureFormats} src={redbook} alt="Cover of the OpenGL Programming Guide, Ninth Edition: a red cover with yellow title over a rendered playroom of toy bricks, a brick-built globe, and the letters OpenGL on a table." widths={widthsFor(redbook, 576)} sizes={`(min-width: 40rem) 36rem, ${column()}`} />
+  <Fragment slot="caption">The *"OpenGL Bible"*, helpfully printed in black & white to help readers appreciate the quality of the rendered scenes to the fullest.</Fragment>
+</Figure>
+Enthusiastically, I started skimming through the early chapters, and was immediately frustrated by the amount of boilerplate code needed to get a simple triangle to show on screen. I remember I kept thinking *"is it possible that no one abstracted all of this away in a library yet?"*, and I was surprised to find out that, indeed, there were no libraries that did this in a simple and modern way. To this day, I wonder if this is because anyone building software on top of OpenGL wants to have full control over its objects, and thus any library would just get in the way. What I did know is that I wou
+
+I have to admit, this frustration was somewhat *fascinating*. In an age of <Logo name="python"/>Python and <Logo name="js"/>JavaScript, where one can just `from magic_library import solution{:py}` and call it a day, having to ***work for your triangles*** made all the hassle seem that much more meaningful once the little polygon showed up on your screen in all it's raster glory.
+
+<Figure column>
+  <Picture {...pictureFormats} src={rectangle} alt="A desktop window titled LearnOpenGL example in StapleGL: a flat orange rectangle centered on a dark teal background." widths={widthsFor(rectangle, 576)} sizes={`(min-width: 40rem) 36rem, ${column()}`} />
+  <Fragment slot="caption">A simple rectangle rendered with StapleGL, in *just 76 lines* of StapleGL code (according to `cloc`).</Fragment>
+</Figure>
+
+So I was hooked, and I decided to spend my Summer of '23 break building StapleGL up as much as possible<Sidenote n={2}>Before the advent of Claude Code, people used to spend more than an afternoon on a side project, and some say they even enjoyed doing so!</Sidenote>, so that I could learn <Logo name="cpp" alt="C++"/> and graphics programming while coding. Through the process of designing it, I was trying to keep it as thin of a wrapper as possible, so that people could use it without feeling "trapped", while trying to provide the most modern interface possible.
+
+## A Case Study
+
+Let's take a look at one example from StapleGL to understand how it works:
+
+```c++
+using namespace staplegl::shader_data_type;
+
+staplegl::shader_program const shader { "batched", "./shaders/batched_shader.glsl" };
+
+// (1) Describe per-vertex and per-instance attributes declaratively
+staplegl::vertex_buffer_layout const layout          { { u_type::vec3, "aPos" } };
+staplegl::vertex_buffer_layout const instance_layout { { u_type::vec3, "instancePos" } };
+
+staplegl::vertex_buffer      VBO { vertices, staplegl::driver_draw_hint::STATIC_DRAW };
+staplegl::vertex_buffer_inst VBO_inst({});
+VBO.set_layout(layout);
+VBO_inst.set_layout(instance_layout);
+
+// (2) The VAO takes ownership: RAII + move semantics, no manual glDelete*
+staplegl::vertex_array VAO;
+VAO.add_vertex_buffer(std::move(VBO));
+VAO.set_instance_buffer(std::move(VBO_inst));
+VAO.set_index_buffer(staplegl::index_buffer { indices });
+
+for (int i = 0; i < 65535; ++i)
+    VAO.instanced_data()->add_instance(std::array { rand_x(), rand_y(), rand_z() });
+
+// (3) Every frame: view the GPU buffer as std::span<vec3>, run a parallel STL algorithm on it
+VAO.instanced_data()->apply<vec3>([](std::span<vec3> data) {
+    std::for_each(std::execution::par_unseq, data.begin(), data.end(),
+        [](vec3& v) { v.x += jitter(); });
+});
+
+// (4) Draw everything in one single call, with instancing
+glDrawElementsInstanced(GL_TRIANGLES, VAO.index_data().count(), GL_UNSIGNED_INT,
+                        nullptr, VAO.instanced_data()->instance_count());
+```
+
+This single snippet shows what is, in my opinion, the **coolest** application of StapleGL<Sidenote n={3}>at least according to undergrad. me</Sidenote>: By moving structured data (1) to the GPU (2), we can view it as any modern C++ container, such as `std::span<vec3>{:cpp}`), and pass it to **any STL algorithm**, including parallel ones, such as `std::for_each{:cpp}` (3)!
+
+This is possible because OpenGL can map a GPU buffer to CPU memory. StapleGL can grab this pointer and reinterpret the underlying data as a Plain-Old-Data struct. Normally, `reinterpret_cast{:cpp}`ing in such a wild way would be a surefire way to deal with undefined behavior of the worst kind possible, but here we are guaranteed that the data is laid out in memory exactly as we expect it to be, because we are the ones who defined the layout of the buffer in (1) when we prepared the VBO in GPU memory. In some sense, the fact that OpenGL has such a pedantic standard<Sidenote n={4}>See Red Book above if not convinced</Sidenote>
+allows us to operate on its pointers more comfortably than if it was obtained from a `new` or `malloc` call, which is a bit ironic, but also very cool.
+
+This also leads to the possibility of using parallel algorithms with ease. The reason why this is not a terrible idea is that the GPU buffer is mapped *lazily*, meaning that the GPU will not sync the writes by the CPU's threads until the buffer is unmapped, which happens when the `std::span` goes out of scope, which is guaranteed to happen at the end of `std::for_each{:cpp}`. By specifying `std::execution::par_unseq{:cpp}`, we instruct the compiler that the order of computation of the lambda that we are going to provide him is *not* important, this not only enables the compiler to parallelize the computation, but also to vectorize it, which is a huge performance boost. The GPU will then sync all of the writes at once.
+
+Speaking of writing to the GPU, the draw call at (4) is another example of how StapleGL makes OpenGL easier to use: the `glDrawElementsInstanced{:cpp}` call is a single function call that draws all of the instances in one go. Normally, to make this happen, one needs to handle all of the complex bookkeeping required to keep the instances' metadata around, feeding it to the GPU state machine in the right order. As a result, some people forego these more performant rendering techniques in favor of multiple, simpler draw calls. With StapleGL, once everything is set up and taken care of by the library, rendering batches of data efficiently is as easy as drawing one single, complex entity.
+
+Below is a toy example of how this multithreaded approach can be used to accelerate the computation of physics in graphical applications:
+
+<Figure column>
+  <video autoplay loop muted playsinline controls preload="metadata" width="512" height="288" poster={nbodyPoster.src} aria-label="An n-body simulation built on StapleGL: sixteen glowing bodies with random starting conditions orbit each other on a black background, leaving colored trails.">
+    <source src={nbodyWebm} type="video/webm" />
+    <source src={nbodyMp4} type="video/mp4" />
+  </video>
+  <Fragment>16-body problem being rendered through StapleGL, code available at <a href="https://github.com/dario-loi/nbody">dario-loi/nbody.</a></Fragment>
+</Figure>
+
+## Conclusions
+
+StapleGL was a fun project to build, one that taught me a lot of the critical thinking and design skills that I still use to this day. It's also *fairly* successful as a summer project, having accumulated 51 stars over the course of the years, even though most of them are from the initial social campaign I run upon first release, as seen below
+
+
+[![Star History Chart](https://api.star-history.com/chart?repos=dario-loi/staplegl&type=date&legend=top-left)](https://www.star-history.com/?repos=dario-loi%2Fstaplegl&type=date&legend=top-left)
+
+Overall I am happy with how StapleGL turned out. I'd love to know if anyone is using it in their own projects, and if they have any feedback for me. If you are interested in contributing to StapleGL, please reach out to me through my socials in the footer, or open an issue on the GitHub repository.
