@@ -56,40 +56,54 @@ So I was hooked, and I decided to spend my Summer of '23 break building StapleGL
 Let's take a look at one example from StapleGL to understand how it works:
 
 ```c++
-using namespace staplegl::shader_data_type;
+namespace sgl = staplegl;
+using namespace sgl::shader_data_type;
 
-staplegl::shader_program const shader { "batched", "./shaders/batched_shader.glsl" };
+sgl::shader_program const shader { "batched",
+    "./shaders/batched_shader.glsl" };
 
-// (1) Describe per-vertex and per-instance attributes declaratively
-staplegl::vertex_buffer_layout const layout          { { u_type::vec3, "aPos" } };
-staplegl::vertex_buffer_layout const instance_layout { { u_type::vec3, "instancePos" } };
+// (1) Describe per-vertex and per-instance
+//     attributes declaratively
+sgl::vertex_buffer_layout const layout {
+    { u_type::vec3, "aPos" } };
+sgl::vertex_buffer_layout const instance_layout {
+    { u_type::vec3, "instancePos" } };
 
-staplegl::vertex_buffer      VBO { vertices, staplegl::driver_draw_hint::STATIC_DRAW };
-staplegl::vertex_buffer_inst VBO_inst({});
+sgl::vertex_buffer VBO {
+    vertices, sgl::driver_draw_hint::STATIC_DRAW };
+sgl::vertex_buffer_inst VBO_inst({});
 VBO.set_layout(layout);
 VBO_inst.set_layout(instance_layout);
 
-// (2) The VAO takes ownership: RAII + move semantics, no manual glDelete*
-staplegl::vertex_array VAO;
+// (2) The VAO takes ownership: RAII + move
+//     semantics, no manual glDelete*
+sgl::vertex_array VAO;
 VAO.add_vertex_buffer(std::move(VBO));
 VAO.set_instance_buffer(std::move(VBO_inst));
-VAO.set_index_buffer(staplegl::index_buffer { indices });
+VAO.set_index_buffer(sgl::index_buffer { indices });
 
 for (int i = 0; i < 65535; ++i)
-    VAO.instanced_data()->add_instance(std::array { rand_x(), rand_y(), rand_z() });
+    VAO.instanced_data()->add_instance(
+        std::array { rand_x(), rand_y(), rand_z() });
 
-// (3) Every frame: view the GPU buffer as std::span<vec3>, run a parallel STL algorithm on it
-VAO.instanced_data()->apply<vec3>([](std::span<vec3> data) {
-    std::for_each(std::execution::par_unseq, data.begin(), data.end(),
-        [](vec3& v) { v.x += jitter(); });
-});
+// (3) Every frame: view the GPU buffer as a
+//     std::span<vec3>, run a parallel STL
+//     algorithm on it
+VAO.instanced_data()->apply<vec3>(
+    [](std::span<vec3> data) {
+        std::for_each(std::execution::par_unseq,
+            data.begin(), data.end(),
+            [](vec3& v) { v.x += jitter(); });
+    });
 
-// (4) Draw everything in one single call, with instancing
-glDrawElementsInstanced(GL_TRIANGLES, VAO.index_data().count(), GL_UNSIGNED_INT,
-                        nullptr, VAO.instanced_data()->instance_count());
+// (4) Draw everything in one single call,
+//     with instancing
+glDrawElementsInstanced(GL_TRIANGLES,
+    VAO.index_data().count(), GL_UNSIGNED_INT,
+    nullptr, VAO.instanced_data()->instance_count());
 ```
 
-This single snippet shows what is, in my opinion, the **coolest** application of StapleGL<Sidenote n={3}>at least according to undergrad. me</Sidenote>: By moving structured data (1) to the GPU (2), we can view it as any modern C++ container, such as `std::span<vec3>{:cpp}`), and pass it to **any STL algorithm**, including parallel ones, such as `std::for_each{:cpp}` (3)!
+This single snippet shows what is, in my opinion, the **coolest** application of StapleGL<Sidenote n={3}>at least according to undergraduate me</Sidenote>: By moving structured data (1) to the GPU (2), we can view it as any modern C++ container, such as `std::span<vec3>{:cpp}`), and pass it to **any STL algorithm**, including parallel ones, such as `std::for_each{:cpp}` (3)!
 
 This is possible because OpenGL can map a GPU buffer to CPU memory. StapleGL can grab this pointer and reinterpret the underlying data as a Plain-Old-Data struct. Normally, `reinterpret_cast{:cpp}`ing in such a wild way would be a surefire way to deal with undefined behavior of the worst kind possible, but here we are guaranteed that the data is laid out in memory exactly as we expect it to be, because we are the ones who defined the layout of the buffer in (1) when we prepared the VBO in GPU memory. In some sense, the fact that OpenGL has such a pedantic standard<Sidenote n={4}>See Red Book above if not convinced</Sidenote>
 allows us to operate on its pointers more comfortably than if it was obtained from a `new` or `malloc` call, which is a bit ironic, but also very cool.
