@@ -55,7 +55,8 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
     </div>
     <figure class="ply-exhibit" slot="exhibit" data-pagefind-ignore>
       <Complex label="A Vietoris-Rips complex" autoplay="visible" seed={seedOf(person.name)} />
-      <figcaption><b>A <a href="https://en.wikipedia.org/wiki/Vietoris%E2%80%93Rips_complex">Vietoris-Rips complex</a>.</b> Sheaf neural networks, part of my research, learn on structures like this one.</figcaption>
+      <figcaption><b>A <a href="https://en.wikipedia.org/wiki/Vietoris%E2%80%93Rips_complex">Vietoris-Rips complex</a></b> built from a random point cloud. Watch how structure emerges as the radius grows.
+      </figcaption>
     </figure>
   </Mast>
   {latest.length > 0 && <div class="ply-container home-latest-phone" data-pagefind-ignore><DatedList html items={latestItems("home-mast-phone")} /></div>}
@@ -71,8 +72,9 @@ const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: link
         </figure>
       </div>
       <div class="ply-prose">
-        <p>I started my Ph.D. in Computer Engineering at Northeastern University in September 2026. I work in the <a href={person.lab.href}>{person.lab.name}</a> on topological deep learning, mainly sheaf neural networks, graphs, and simplicial complexes, along with test-time adaptation and metacognition.</p>
-        <p>Before Northeastern I studied at Sapienza University of Rome, where I earned a B.S. in Applied Computer Science and Artificial Intelligence with full honors and an M.S. in Computer Science. I also build <a href="/projects/polytope/">Polytope</a>, the design system this site runs on.</p>
+        <p>I just started my Computer Engineering Ph.D in September 2026 at Northeastern University, in Boston. My current work focuses on topological deep learning, mainly sheaf neural networks, graphs, and simplicial complexes. In the past, I have worked on <a href="/publications/topics/test-time-adaptation">Test-Time Adaptation</a>, <a href="/publications/topics/computer-vision">Computer Vision</a> and <a href="/publications/topics/benchmarks">Language Model Evaluation</a>. 
+        </p>
+        <p>Before Northeastern I studied at <a href="https://www.uniroma1.it/en/">Sapienza University of Rome</a>, where I earned a B.S. in <a href="https://corsidilaurea.uniroma1.it/en/course/33502">Applied Computer Science and Artificial Intelligence</a> and an M.S. in <a href="https://corsidilaurea.uniroma1.it/en/course/33508">Computer Science</a>, both with full honors!</p>
       </div>
       <div class="home-about__links">
         <p class="ply-label">Find me elsewhere</p>

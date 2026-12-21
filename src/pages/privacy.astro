@@ -14,13 +14,14 @@ const on = Boolean(analytics.websiteId);
       <h2>Analytics</h2>
       <p>{on ? "Visits are counted anonymously with" : "When analytics is enabled, visits are counted anonymously with"} <a href="https://umami.is/">Umami</a>, a privacy-friendly analytics service. Umami uses your IP address only to estimate a rough location, then discards it. It also tracks link clicks, interactive figure usage, and page load times so I can spot broken pages and slow assets.</p>
       <h2>Search</h2>
-      <p>Search runs in your browser on an index it downloads from this site. The words you type stay on your device. I see that a search happened, roughly how many results it found, and which kind of page was opened.</p>
+      <p>Search runs in your browser on a pre-computed index downloaded from this site. The words you type, your search history, and your interactions all stay on your device. Through <a href="https://umami.is/">Umami</a>, I can see that a search happened, roughly how many results it found, and which kind of page was opened.</p>
       <h2>Cookies and storage</h2>
-      <p>If you switch between light and dark themes, your browser saves that preference locally so the next page matches.</p>
+      <p>If you switch between light and dark themes, your browser saves that preference locally so the next page matches. This is the only cookie or local storage this site uses. If you clear your cookies, your theme preference will be reset to the default.
+      </p>
       <h2 id="photo">Photo</h2>
       <p>{person.photoRights.notice}. {person.photoRights.terms} For other uses, email me through the link in the footer.</p>
       <h2>Contact</h2>
-      <p>If you have questions, use the email link in the footer.</p>
+      <p>If you have questions, use the email link in the footer, I will try to respond as soon as possible (trust me, a Ph.D. is intense... 😁)</p>
     </div>
   </div>
 </Base>
