@@ -1,0 +1,10 @@
+{
+  // First-party proxy for Umami Cloud: darioloi.com/a/s.js serves the tracker and
+  // darioloi.com/a/api/send forwards events, so the browser talks to one host only.
+  // Deploy: npx wrangler deploy (from this folder, after npx wrangler login).
+  "name": "umami-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "darioloi.com/a/*", "zone_name": "darioloi.com" }]
+}

@@ -60,6 +60,9 @@ export const cv = {
 // override it with PUBLIC_UMAMI_WEBSITE_ID, and the script only ever runs on the domain below.
 export const analytics = {
   websiteId: (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID as string | undefined) || "1158556e-ddfc-4ca8-8640-44e08ebca4ad",
-  src: "https://cloud.umami.is/script.js",
+  // Served first-party by the Cloudflare Worker in workers/umami-proxy (same origin, so no
+  // extra connection, and ad blockers keyed on cloud.umami.is leave it alone).
+  src: "/a/s.js",
+  hostUrl: "https://darioloi.com/a",
   domains: "darioloi.com",
 };

@@ -16,6 +16,7 @@ const on = import.meta.env.PROD && Boolean(analytics.websiteId);
     defer
     src={analytics.src}
     data-website-id={analytics.websiteId}
+    data-host-url={analytics.hostUrl}
     data-domains={analytics.domains}
     data-do-not-track="false"
     data-performance="true"
