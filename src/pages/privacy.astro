@@ -12,7 +12,7 @@ const on = Boolean(analytics.websiteId);
   <div class="ply-container privacy">
     <div class="ply-prose">
       <h2>Analytics</h2>
-      <p>{on ? "Visits are counted anonymously with" : "When analytics is enabled, visits are counted anonymously with"} <a href="https://umami.is/">Umami</a>, a privacy-friendly analytics service. Umami uses your IP address only to estimate a rough location, then discards it. It also tracks link clicks, interactive figure usage, and page load times so I can spot broken pages and slow assets.</p>
+      <p>{on ? "Visits are counted anonymously with" : "When analytics is enabled, visits are counted anonymously with"} <a href="https://umami.is/">Umami</a>, a privacy-friendly analytics service. Umami uses your IP address only to estimate a rough location, then discards it. It also tracks link clicks, interactive figure usage, and page load times so I can spot broken pages and slow assets. The site is served through <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, which also passes these analytics requests on to Umami.</p>
       <h2>Search</h2>
       <p>Search runs in your browser on a pre-computed index downloaded from this site. The words you type, your search history, and your interactions all stay on your device. Through <a href="https://umami.is/">Umami</a>, I can see that a search happened, roughly how many results it found, and which kind of page was opened.</p>
       <h2>Cookies and storage</h2>
