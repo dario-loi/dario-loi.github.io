@@ -15,7 +15,7 @@ import { plyTables } from "./src/lib/hast-ply-tables.mjs";
 import { citeLinks } from "@dario-loi/polytope/astro/cite-links.mjs";
 import { accentMarks } from "@dario-loi/polytope/astro/accent-marks.mjs";
 import { inlineCode } from "@dario-loi/polytope/astro/inline-code.mjs";
-import { pageMarkdown } from "./src/integrations/page-markdown.mjs";
+import { pageMarkdown } from "@dario-loi/polytope/astro/page-markdown.mjs";
 
 const requireJson = createRequire(import.meta.url);
 const codeTheme = requireJson("@dario-loi/polytope/code-theme.json");
@@ -62,7 +62,7 @@ export default defineConfig({
       serialize: (item) => ({ ...item, lastmod: lastmod(item.url) }),
     }),
     sitemapImages(),
-    pageMarkdown({ site: "https://darioloi.com", skip: ["/pagefind/", "/polytope/", "/404"] }),
+    pageMarkdown({ skip: ["/pagefind/", "/404"], index: "/llms.txt" }),
   ],
   markdown: {
     // No smart punctuation: "--" would become an em dash, which the writing rules forbid.
