@@ -37,6 +37,7 @@ const shareCard = (ogCards as Record<string, { src: string }>)[`/projects/${proj
   description={d.description}
   current="Projects"
   noindex={d.draft}
+  markdown={`/projects/${project.id}/index.md`}
   {...og}
   schema={[projectNode(project, shareCard ?? og.image?.src)]}
   crumbs={[{ name: person.name, href: "/" }, { name: "Projects", href: "/projects/" }, { name: d.title, href: `/projects/${project.id}/` }]}

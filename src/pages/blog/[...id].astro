@@ -32,6 +32,7 @@ const og = await preview(d.cover, d.coverAlt);
   published={d.date}
   modified={d.updated}
   noindex={d.draft}
+  markdown={`/blog/${post.id}/index.md`}
   {...og}
   schema={[postNode(post, og.image?.src)]}
   crumbs={[{ name: person.name, href: "/" }, { name: "Blog", href: "/blog/" }, { name: d.title, href: `/blog/${post.id}/` }]}

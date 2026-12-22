@@ -19,7 +19,8 @@ const link = (text: string, href: string) => `[${label(text)}](${abs(href)})`;
 const own = (href: string) => !href.startsWith("#");
 // An entry's text as plain Markdown: MDX imports dropped, a picture or plot given as its alt text
 // (and a figure's caption as a line after it), a sidenote set in parentheses where it is anchored,
-// component tags removed around what they hold (an interactive chart, which has no text of its own,
+// a video given as its aria-label, inline HTML links and bold or italic tags made Markdown, ==accent== marks and the {:lang} of highlighted inline code
+// dropped, component tags removed around what they hold (an interactive chart, which has no text of its own,
 // disappears), site-relative links made absolute so a chunk read on its own still resolves, and
 // headings moved `shift` levels down to sit under the entry's own heading. Code blocks are left
 // as they are, and so is inline math ($...$ stays TeX).
@@ -33,8 +34,14 @@ const markdown = (body: string, shift: number) =>
             .replace(/^import\s.+$/gm, "")
             .replace(/<Picture\b[^>]*?\balt="([^"]*)"[^>]*\/>/g, "[Figure: $1]")
             .replace(/<(?:AutobenchCorrelation|ClipAblation|SheafSpeedup|MetacognitiveF1|TdlSubmissions2025|TdlSubmissions2026|GraphUniverseRanges)\b[^>]*?\balt="([^"]*)"[^>]*\/>/g, "[Figure: $1]")
-            .replace(/<Fragment\s+slot="caption">([\s\S]*?)<\/Fragment>/g, "Caption: $1")
-            .replace(/^[ \t]+(?=\[Figure|Caption:)/gm, "")
+            .replace(/<video\b[^>]*?\baria-label="([^"]*)"[\s\S]*?<\/video>/g, "[Video: $1]")
+            .replace(/<Fragment(?:\s+slot="caption")?>([\s\S]*?)<\/Fragment>/g, "Caption: $1")
+            .replace(/<a\s+href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)")
+            .replace(/<\/?(?:b|strong)>/g, "**")
+            .replace(/<\/?(?:i|em)>/g, "*")
+            .replace(/^[ \t]+(?=\[Figure|\[Video|Caption:)/gm, "")
+            .replace(/==(?=\S)([^=\n]+?)==/g, "$1")
+            .replace(/(`[^`\n]+?)\{:[\w+#-]+\}`/g, "$1`")
             .replace(/<Sidenote\b[^>]*>([\s\S]*?)<\/Sidenote>/g, " ($1)")
             .replace(/<\/?[A-Z][\w.]*(\s[^>]*)?>/g, "")
             .replace(/\]\((\/[^)]*)\)/g, (_, href) => `](${abs(href)})`)
@@ -133,6 +140,44 @@ export function paperMarkdown(p: Paper, level: number) {
 /** The per-paper file: the paper's Markdown as a document of its own. */
 export const paperDocument = (p: Paper) => `${paperMarkdown(p, 1)}\n\nFrom ${person.name}'s site (${abs("/")}). Index of all papers: ${abs("/llms.txt")}.\n`;
 
+type Project = CollectionEntry<"projects">;
+type Post = CollectionEntry<"blog">;
+const projectPage = (p: Project) => `/projects/${p.id}/`;
+const postPage = (p: Post) => `/blog/${p.id}/`;
+/** A project's or post's Markdown version (src/pages/projects/[id]/index.md.ts, src/pages/blog/[id]/index.md.ts). */
+export const projectMarkdownPath = (p: Project) => `${projectPage(p)}index.md`;
+export const postMarkdownPath = (p: Post) => `${postPage(p)}index.md`;
+
+/** One project as Markdown: its heading (at `level`), facts, description, and page text. */
+export function projectMarkdown(p: Project, level: number) {
+  const d = p.data;
+  const out: string[] = [`${"#".repeat(level)} ${line(d.title)}`, ""];
+  out.push(`- Page: ${abs(projectPage(p))}`, `- Markdown: ${abs(projectMarkdownPath(p))}`, `- Started: ${d.date.getUTCFullYear()}`);
+  if (d.context) out.push(`- Context: ${line(d.context)}`);
+  if (d.tags.length > 0) out.push(`- Tags: ${d.tags.join(", ")}`);
+  const links = d.links.filter((l) => own(l.href));
+  if (links.length > 0) out.push(`- Links: ${links.map((l) => link(l.label, l.href)).join(", ")}`);
+  out.push("", line(d.description), "");
+  if (p.body?.trim()) out.push(markdown(p.body, level - 1), "");
+  return out.join("\n");
+}
+
+/** One blog post as Markdown: its title, date, description, and text. */
+export function postMarkdown(p: Post, level: number) {
+  const d = p.data;
+  const out: string[] = [`${"#".repeat(level)} ${line(d.title)}`, ""];
+  out.push(`- Page: ${abs(postPage(p))}`, `- Markdown: ${abs(postMarkdownPath(p))}`, `- Published: ${longDate(d.date)}`);
+  if (d.updated) out.push(`- Updated: ${longDate(d.updated)}`);
+  if (d.tags.length > 0) out.push(`- Tags: ${d.tags.join(", ")}`);
+  out.push("", line(d.description), "");
+  if (p.body?.trim()) out.push(markdown(p.body, level - 1), "");
+  return out.join("\n");
+}
+
+const footer = `\n\nFrom ${person.name}'s site (${abs("/")}). Index of the whole site: ${abs("/llms.txt")}.\n`;
+export const projectDocument = (p: Project) => `${projectMarkdown(p, 1)}${footer}`;
+export const postDocument = (p: Post) => `${postMarkdown(p, 1)}${footer}`;
+
 export async function llms(full: boolean) {
   const [pubs, projects, posts] = await Promise.all([entries("publications"), entries("projects"), entries("blog")]);
   const out: string[] = [];
@@ -144,7 +189,7 @@ export async function llms(full: boolean) {
     "",
     full
       ? line(`Every page below is static HTML that reads without JavaScript. The shorter index is ${link("llms.txt", "/llms.txt")}.`)
-      : line(`Every page below is static HTML that reads without JavaScript. ${link("llms-full.txt", "/llms-full.txt")} adds each paper's abstract, writeup, and BibTeX and each project's description. Each paper also has a Markdown file of its own at its page address plus index.md.`),
+      : line(`Every page below is static HTML that reads without JavaScript. ${link("llms-full.txt", "/llms-full.txt")} adds each paper's abstract, writeup, and BibTeX and each project's description. Each paper, project, and post also has a Markdown file of its own at its page address plus index.md, and a request that asks for text/markdown gets it at the page address itself.`),
     "",
   );
 
@@ -194,24 +239,17 @@ export async function llms(full: boolean) {
       const d = p.data;
       const page = `/projects/${p.id}/`;
       if (!full) {
-        push(`- ${link(d.title, page)}: ${line(d.description)}`);
+        push(`- ${link(d.title, page)}: ${line(d.description)} Markdown: ${abs(projectMarkdownPath(p))}.`);
         continue;
       }
-      push(`### ${line(d.title)}`, "");
-      push(`- Page: ${abs(page)}`, `- Started: ${d.date.getUTCFullYear()}`);
-      if (d.context) push(`- Context: ${line(d.context)}`);
-      if (d.tags.length > 0) push(`- Tags: ${d.tags.join(", ")}`);
-      const links = d.links.filter((l) => own(l.href));
-      if (links.length > 0) push(`- Links: ${links.map((l) => link(l.label, l.href)).join(", ")}`);
-      push("", line(d.description), "");
-      if (p.body?.trim()) push(markdown(p.body, 2), "");
+      push(projectMarkdown(p, 3));
     }
     if (!full) push("");
   }
 
   if (posts.length > 0) {
     push("## Writing", "");
-    for (const p of posts) push(`- ${link(p.data.title, `/blog/${p.id}/`)}: ${longDate(p.data.date)}. ${line(p.data.description)}`);
+    for (const p of posts) push(`- ${link(p.data.title, postPage(p))}: ${longDate(p.data.date)}. ${line(p.data.description)} Markdown: ${abs(postMarkdownPath(p))}.`);
     push("");
   }
 

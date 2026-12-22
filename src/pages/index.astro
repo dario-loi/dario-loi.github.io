@@ -42,7 +42,7 @@ const latest = [...cvEntries].sort((a, b) => b.from.localeCompare(a.from)).slice
 // Polytope's DatedList, with each known co-author's name linked and the click counted.
 const latestItems = (placement: string) => latest.map((e) => ({ ...e, rest: linkPeople(e.rest, placement), attrs: { "data-track": "open-latest", "data-track-placement": placement, "data-track-label": e.title } }));
 ---
-<Base kind="Pages" description={`${person.name}, ${person.lede}`} current="About" profile>
+<Base kind="Pages" description={`${person.name}, ${person.lede}`} current="About" profile markdown="/index.md">
   <Mast title={person.name} lede={person.lede} dense side class="home-mast">
     <div slot="after" class="home-after" data-pagefind-ignore>
       <div class="ply-cluster home-actions" data-pagefind-ignore>
