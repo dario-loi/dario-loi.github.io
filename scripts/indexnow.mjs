@@ -36,15 +36,14 @@ const entries = (xml) => [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) =>
 async function sitemap(read) {
   const index = await read(`${SITE}/sitemap-index.xml`);
   const out = new Map();
-  for (const loc of tags(index, "loc")) for (const [url, mod] of entries(await read(loc))) out.set(url, mod);
+  // Only this site's own sitemaps: one the build does not make (the Polytope docs', listed in the
+  // index) belongs to another project, which reports its own pages.
+  const own = tags(index, "loc").filter((loc) => existsSync(join(DIST, new URL(loc).pathname)));
+  for (const loc of own) for (const [url, mod] of entries(await read(loc))) out.set(url, mod);
   return out;
 }
 
-// A sitemap the build does not make (the Polytope docs', listed in the index) is read live.
-const fromDist = async (url) => {
-  const file = join(DIST, new URL(url).pathname);
-  return existsSync(file) ? readFileSync(file, "utf8") : fromLive(url);
-};
+const fromDist = async (url) => readFileSync(join(DIST, new URL(url).pathname), "utf8");
 async function fromLive(url) {
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
