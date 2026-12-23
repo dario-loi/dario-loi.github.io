@@ -13,7 +13,7 @@
 //
 // The deploy workflow runs `changed` before the new build goes live and `submit` after it has.
 // When the live sitemap cannot be read, `changed` lists every URL.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const SITE = "https://darioloi.com";
@@ -40,7 +40,11 @@ async function sitemap(read) {
   return out;
 }
 
-const fromDist = async (url) => readFileSync(join(DIST, new URL(url).pathname), "utf8");
+// A sitemap the build does not make (the Polytope docs', listed in the index) is read live.
+const fromDist = async (url) => {
+  const file = join(DIST, new URL(url).pathname);
+  return existsSync(file) ? readFileSync(file, "utf8") : fromLive(url);
+};
 async function fromLive(url) {
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);

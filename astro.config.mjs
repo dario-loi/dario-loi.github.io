@@ -6,7 +6,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import { createRequire } from "node:module";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { entryFiles, isDraft, lastmod } from "./src/lib/lastmod.mjs";
@@ -46,6 +46,9 @@ const sitemapImages = () => ({
         });
         writeFileSync(file, xml);
       }
+      // /sitemap.xml, the address crawlers guess when they have not read robots.txt: a byte copy of
+      // the finished index, so the two can never disagree.
+      copyFileSync(join(root, "sitemap-index.xml"), join(root, "sitemap.xml"));
     },
   },
 });
@@ -58,6 +61,9 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      // The Polytope docs live on this host under /polytope/ with their own sitemap; listing it in
+      // this index lets crawlers that read only this site's sitemap find them too.
+      customSitemaps: ["https://darioloi.com/polytope/sitemap-0.xml"],
       filter: (page) => (hasPosts || !page.endsWith("/blog/")) && !unlisted.some((p) => page.endsWith(p)),
       serialize: (item) => ({ ...item, lastmod: lastmod(item.url) }),
     }),
