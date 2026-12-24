@@ -22,7 +22,7 @@ export const person = {
   /** The one-line description under the name, in search results, and in link previews. */
   lede: "Ph.D. student in Computer Engineering at Northeastern University, working on topological deep learning and sheaf neural networks.",
   /** The address is split so it never appears whole in the HTML; js builds the mailto on use. */
-  email: { user: "loi.d", domain: "northeastern.edu" },
+  email: { user: "emailme", domain: "darioloi.com" },
   profiles: {
     scholar: "https://scholar.google.com/citations?user=r0Ty-c8AAAAJ",
     github: "https://github.com/dario-loi",
