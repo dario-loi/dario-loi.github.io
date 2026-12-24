@@ -65,7 +65,6 @@ const profileNames: Record<keyof typeof person.profiles, string> = {
   openalex: "OpenAlex",
   arxiv: "arXiv",
   huggingface: "Hugging Face",
-  mentis: "Mentis Laboratory",
 };
 
 type Paper = CollectionEntry<"publications">;
@@ -185,7 +184,7 @@ export async function llms(full: boolean) {
 
   push(`# ${person.name}`, "", `> ${person.lede}`, "");
   push(
-    line(`This is the personal site of ${person.name}. I work in the ${person.lab.name} at ${person.affiliation} in ${person.city}, and studied at ${person.alumniOf}. Research areas: ${person.topics.join(", ").toLowerCase()}.`),
+    line(`This is the personal site of ${person.name}. I am a Ph.D. student at ${person.affiliation} in ${person.city}, and studied at ${person.alumniOf}. Research areas: ${person.topics.join(", ").toLowerCase()}.`),
     "",
     full
       ? line(`Every page below is static HTML that reads without JavaScript. The shorter index is ${link("llms.txt", "/llms.txt")}.`)

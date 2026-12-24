@@ -54,7 +54,7 @@ const degrees = cvEntries
 
 const northeastern = { "@type": "CollegeOrUniversity", name: person.affiliation, url: "https://www.northeastern.edu/" };
 
-/** The site owner, with the lab, the alma mater, and the profiles that identify the same person
+/** The site owner, with the university, the alma mater, and the profiles that identify the same person
  *  elsewhere. */
 export const personNode = (): Node => ({
   ...me,
@@ -63,7 +63,6 @@ export const personNode = (): Node => ({
   description: person.lede,
   jobTitle: person.role,
   affiliation: northeastern,
-  memberOf: { "@type": "ResearchOrganization", name: person.lab.name, url: person.lab.href, parentOrganization: northeastern },
   alumniOf: sapienza,
   hasCredential: degrees.length ? degrees : undefined,
   award: awards.map((a) => `${a.text} (${a.year})`),

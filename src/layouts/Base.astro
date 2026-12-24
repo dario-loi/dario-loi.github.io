@@ -79,7 +79,7 @@ const tabs = [
 ];
 
 // The person and the site as schema.org records (src/lib/schema.ts), written out here rather
-// than through Seo's `person` so they can carry the lab, the alma mater, and the ids the other
+// than through Seo's `person` so they can carry the university, the alma mater, and the ids the other
 // records point at. A page adds its own records through `schema`.
 const isHome = Astro.url.pathname === "/";
 const records = [...(profile ? [personNode()] : []), websiteNode(), ...(isHome ? [profilePageNode()] : []), ...schema];

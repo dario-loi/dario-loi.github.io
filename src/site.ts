@@ -8,8 +8,7 @@ export const person = {
   role: "Ph.D. student in Computer Engineering",
   affiliation: "Northeastern University",
   city: "Boston",
-  lab: { name: "Mentis Laboratory", href: "https://mentis.info/" },
-  /** Research areas, as the lab's team page lists them, for search engines. */
+  /** Research areas, for search engines. */
   topics: ["Topological deep learning", "Sheaf neural networks", "Graph neural networks", "Simplicial complexes", "Machine learning", "Geometric deep learning"],
   alumniOf: "Sapienza University of Rome",
   /** A square headshot in public/, for search engines; the pages do not show it. */
@@ -37,7 +36,6 @@ export const person = {
     openalex: "https://openalex.org/A5119833556",
     arxiv: "https://arxiv.org/a/loi_d_1",
     huggingface: "https://huggingface.co/Neervana",
-    mentis: "https://mentis.info/team/dario-loi/",
   },
 };
 
